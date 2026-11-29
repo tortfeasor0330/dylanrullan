@@ -141,9 +141,9 @@ export async function syncBooking(rec, shot, adminUrl) {
         `${rec.date} ${rec.time} PHT`,
         `Concern: ${rec.concern || "-"}`,
         rec.fee > 0 ? `Fee ₱${rec.fee} via ${rec.payment ? rec.payment.method : "-"}${rec.payment && rec.payment.refNo ? " · ref " + rec.payment.refNo : ""}` : "No fee",
-        g.mediaUrl ? `Payment screenshot: ${g.mediaUrl}` : (rec.fee > 0 ? "Payment screenshot: see website admin" : ""),
+        g.mediaUrl ? `Payment screenshot: ${g.mediaUrl}` : (rec.fee > 0 ? (rec.store === "ghl" ? "Payment screenshot: upload failed. Ask the patient to resend it." : "Payment screenshot: see website admin") : ""),
         rec.notes ? `Patient notes: ${rec.notes}` : "",
-        adminUrl ? `Verify payment: ${adminUrl}` : ""
+        adminUrl ? `Verify payment: ${adminUrl}` : (rec.fee > 0 ? "To confirm: check the payment, then set this appointment to Confirmed in GHL" : "")
       ].filter(Boolean);
       try { await addNote(g.contactId, lines.join("\n")); g.noteAdded = true; } catch (e) { errors.push(String(e.message || e)); }
     }

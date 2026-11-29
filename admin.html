@@ -141,6 +141,7 @@ async function ghlCheck(){
 async function load(){
   $("#rows").innerHTML=`<tr><td colspan="8" class="empty">Loading…</td></tr>`;
   const j=await (await api("/api/admin")).json();DATA=j.bookings||[];render();
+  if(j.ghlOnly&&!document.getElementById("ghlOnlyNote")){const n=document.createElement("div");n.id="ghlOnlyNote";n.className="ghlbox";n.innerHTML="<b>Bookings are stored in GoHighLevel.</b> Find them under <b>Calendars</b> (appointments) and <b>Contacts</b> (patient details, notes and the payment screenshot link). To confirm a booking, check the payment, then set the appointment status to <b>Confirmed</b> in GHL. That sends the patient's confirmation email.";const k=document.getElementById("kpis");k.parentNode.insertBefore(n,k)}
 }
 function render(){
   const w=$("#fWhen").value,st=$("#fStatus").value;

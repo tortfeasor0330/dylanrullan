@@ -4,10 +4,14 @@ import { ghlEnabled, syncBooking, syncStatus, ghlStatus } from "./_ghlapi.js";
 import { authed } from "./_auth.js";
 // Clinic-only endpoint. Header "x-admin-key" must equal the ADMIN_KEY environment variable.
 export default async function handler(req, res) {
-  if (!configured()) return send(res, 503, { error: "Booking storage is not set up yet." });
   if (!process.env.ADMIN_KEY) return send(res, 503, { error: "Set the ADMIN_KEY environment variable in Vercel first." });
   if (!authed(req)) return send(res, 401, { error: "Wrong password." });
   const url = new URL(req.url, "http://x");
+  if (req.method === "GET" && url.searchParams.get("ghl")) return send(res, 200, await ghlStatus());
+  if (!configured()) {
+    if (req.method === "GET" && ghlEnabled()) return send(res, 200, { bookings: [], ghlOnly: true });
+    return send(res, 503, { error: "Booking storage is not set up yet." });
+  }
   try {
     if (req.method === "GET" && url.searchParams.get("ghl")) return send(res, 200, await ghlStatus());
     if (req.method === "GET" && url.searchParams.get("file")) {

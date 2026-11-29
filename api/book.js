@@ -6,7 +6,8 @@ const s = (v, n = 200) => String(v ?? "").trim().slice(0, n);
 // POST /api/book  { booking:{...}, payment:{ method, refNo, screenshot:"data:image/jpeg;base64,..." } }
 export default async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
-  if (!configured()) return send(res, 503, { error: "Booking storage is not set up yet." });
+  const ghlOnly = !configured(); // no Vercel Blob: GoHighLevel is the booking store
+  if (ghlOnly && !ghlEnabled()) return send(res, 503, { error: "Booking storage is not set up yet." });
   const { booking: b = {}, payment: p = {} } = req.body || {};
   const date = s(b.date, 10), time = s(b.time, 5), mode = s(b.mode, 10), type = s(b.type, 20);
   const errs = [];
@@ -32,6 +33,7 @@ export default async function handler(req, res) {
   const id = `${date}_${time.replace(":", "")}`;
   const ref = `DR-${date.replace(/-/g, "").slice(2)}-${time.replace(":", "")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   const createdAt = new Date().toISOString();
+  if (ghlOnly) return bookInGhl();
   const slotPath = `slots/${id}.json`;
   if (await store.exists(slotPath)) return send(res, 409, { error: "That time was just booked. Please choose another slot." });
   if (ghlEnabled()) { // also respect appointments and blocked time on the GoHighLevel calendar
@@ -59,5 +61,26 @@ export default async function handler(req, res) {
   } catch (e) {
     try { await store.del(slotPath); } catch {}
     send(res, 500, { error: "Could not save the booking. Please try again." });
+  }
+
+  // ---- GoHighLevel as storage: contact + calendar appointment + payment screenshot in Media Storage ----
+  async function bookInGhl() {
+    try {
+      const st = phtToDate(date, time).getTime();
+      if ((await busySlots(st - 3600e3, st + 3600e3)).has(id)) return send(res, 409, { error: "That time was just booked. Please choose another slot." });
+    } catch (e) { console.error("GHL busy check", String(e.message || e)); return send(res, 503, { error: "Booking is temporarily unavailable. Please try again in a few minutes." }); }
+    const record = {
+      ref, id, date, time, mode, type, fee, status: fee > 0 ? "pending_verification" : "confirmed",
+      concern: s(b.concern, 80), name: s(b.name, 120), email: s(b.email, 160), phone: s(b.phone, 40), dob: s(b.dob, 10),
+      platform: mode === "online" ? s(b.platform, 40) : "", notes: s(b.notes, 1500),
+      payment: fee > 0 ? { method: p.method, refNo: s(p.refNo, 60), screenshot: null } : null, createdAt, store: "ghl"
+    };
+    record.ghl = await syncBooking(record, shot, "");
+    if (!record.ghl.contactId || !record.ghl.appointmentId) {
+      console.error("GHL booking failed", ref, record.ghl.errors);
+      return send(res, 502, { error: "We couldn't save your booking just now. Please try again, or message the clinic at +63 956 493 2212." });
+    }
+    await notify(process.env.GHL_BOOKING_WEBHOOK_URL, bookingPayload("booking.created", record, req));
+    send(res, 200, { ok: true, ref, status: record.status });
   }
 }
