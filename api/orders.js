@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     }
     if (req.method === "POST") {
       const { ref, action } = req.body || {};
-      if (!/^TOH-[\w-]+$/.test(String(ref || ""))) return send(res, 400, { error: "Bad order reference." });
+      if (!/^(TOH|TFM)-[\w-]+$/.test(String(ref || ""))) return send(res, 400, { error: "Bad order reference." });
       if (!STATUSES.includes(action) && action !== "note") return send(res, 400, { error: "Unknown action." });
       const path = `orders/${ref}.json`;
       const rec = await store.getJSON(path);

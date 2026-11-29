@@ -35,7 +35,7 @@ With `GHL_API_TOKEN`, `GHL_LOCATION_ID` and `GHL_CALENDAR_ID` set:
 - **Booking:** creates/updates the contact (tags: website booking, consultation type, format, payment under review), uploads the payment screenshot to Media Storage, adds the appointment to the calendar (status *new*), and adds a note with the details and screenshot link.
 - **Admin actions:** Mark paid → appointment *confirmed* + tag "payment verified"; Payment issue → tag "payment issue"; Cancel → appointment *cancelled*. Bookings made before the connection (or whose sync failed) are pushed to GHL on their next admin action.
 - **Availability:** appointments and blocked time on the GHL calendar are hidden from the website calendar, so Dr. Rullan can block time in GHL.
-- **Shop orders:** creates/updates the contact (tags: shop order, triangle of health) with the order as a note.
+- **Shop orders:** creates/updates the contact (tags: shop order, transfer factor max) with the order as a note.
 A GoHighLevel outage never blocks a booking or order; the website copy in Vercel Blob is kept either way.
 
 Redeploy after adding or changing a variable.
@@ -49,7 +49,7 @@ Redeploy after adding or changing a variable.
 ## Shop orders database
 Orders from `/shop` are stored in Vercel Blob (`orders/TOH-….json`) and managed at `/admin` → **Shop orders**:
 statuses New → Paid → Packed → Shipped (with tracking no.) → Delivered, or Cancelled; notes; search; CSV export.
-Prices and shipping (₱150, free from ₱5,000) are set on the server in `api/order.js` (`CATALOG`) — keep them in step with `SHOP` in `shop.html`.
+Prices and shipping (free on every order) are set on the server in `api/order.js` (`CATALOG`) — keep them in step with `SHOP` in `shop.html`.
 Each status change adds a tag + note on the GHL contact (`order paid`, `order shipped`, …) and sends `order.<status>` to `GHL_ORDER_WEBHOOK_URL`.
 
 ## Webinar page (`/webinar`)

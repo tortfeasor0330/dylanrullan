@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Shop the Amare Triangle of Health Xtreme: Sunrise, Nitro Xtreme and Sunset. Doctor-recommended by Dr. Dylan Thor P. Rullan.">
-<meta property="og:title" content="Triangle of Health Shop | Dr. Dylan Thor P. Rullan">
-<meta property="og:image" content="images/shop/hero-products.webp">
+<meta name="description" content="Shop 4Life Transfer Factor Max: premium immune-system food supplement with 900 mg of transfer factors, zinc, vitamin C, vitamin D, IP-6 and mushrooms. ₱9,250 with free shipping. Recommended by Dr. Dylan Thor R. Rullan.">
+<meta property="og:title" content="4Life Transfer Factor Max | Dr. Rullan Wellness Shop">
+<meta property="og:image" content="https://dylanrullan.vercel.app/images/shop/tf-max-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:description" content="Premium immune-system food supplement: 900 mg transfer factors, zinc, vitamin C, vitamin D. ₱9,250 with free shipping. No approved therapeutic claims.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232F7A55'/%3E%3Cpath d='M11 29c0-11 6-17 18-18 0 11-6 18-17 18' fill='%23F2B630'/%3E%3Ccircle cx='29' cy='29' r='5' fill='%23D9412E'/%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Shop the Triangle of Health | Dr. Dylan Thor P. Rullan</title>
+<title>4Life Transfer Factor Max | Dr. Rullan Wellness Shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap">
@@ -372,6 +375,43 @@ form.co{display:grid;gap:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;display:flex;gap:12px;align-items:center;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .toast button{background:none;border:0;color:var(--yellow);font-weight:700;cursor:pointer;font-size:13px}
+
+/* Transfer Factor Max */
+.hero{background:radial-gradient(ellipse at 22% 60%,rgba(91,110,214,.22),transparent 55%),linear-gradient(120deg,#EEF0FB 0%,var(--green-tint) 55%,var(--green-soft) 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:radial-gradient(ellipse at 22% 60%,rgba(91,110,214,.25),transparent 55%),linear-gradient(120deg,#151a2c 0%,var(--green-tint) 60%)}}
+.hero-art.tf{aspect-ratio:1.1/1}
+.tf-bottle{position:absolute;left:50%;bottom:4%;height:82%;width:auto;max-width:none;transform:translateX(-38%);z-index:2;filter:drop-shadow(0 30px 30px rgba(23,40,90,.35));animation:float 6s ease-in-out infinite}
+.hero-art.tf .hero-title{top:2%;width:46%;font-size:clamp(26px,3.4vw,44px)}
+.hero-art.tf .hero-title span{color:#3C5BC2}
+.hero-art.tf .hero-hand{top:auto;bottom:10%;left:2%;color:var(--red)}
+.tf-badge{position:absolute;right:4%;top:14%;z-index:3;width:clamp(92px,12vw,128px);aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,#3C5BC2,#21306F);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 14px 30px rgba(33,48,111,.35);border:4px solid #fff;transform:rotate(8deg)}
+.tf-badge b{font-size:clamp(26px,3.4vw,38px);line-height:1}
+.tf-badge span{font-size:clamp(9px,1vw,11px);font-weight:600;line-height:1.2;margin-top:2px}
+.price-line{display:flex;align-items:center;gap:16px;margin-top:20px}
+.price-line .now{font-size:34px;font-weight:800;color:var(--head);line-height:1}
+.price-line .pl-note{font-size:13px;color:var(--muted);line-height:1.4}
+.price-line .pl-note b{color:var(--link-green)}
+.hero-fine{font-size:11.5px;color:var(--muted);margin-top:16px;max-width:52ch}
+.btn-line{background:transparent;border:1.5px solid var(--line);color:var(--fg)}
+.btn-line:hover{border-color:var(--green)}
+.pgrid.one{grid-template-columns:1fr;max-width:900px;margin-inline:auto}
+.tfcard{display:grid!important;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;text-align:left!important;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.pimg.tf{background:radial-gradient(circle at 50% 40%,#5B6ED6 0%,#2B3C8F 55%,#1C2660 100%)}
+.pimg.tf .top-tag{z-index:2}
+.pimg.tf img{position:absolute!important;top:9%!important;height:84%!important;left:50%!important;width:auto!important;max-width:none!important;object-fit:contain!important;transform:translateX(-50%)!important;filter:drop-shadow(0 20px 24px rgba(0,0,0,.35))}
+.tfinfo h3{font-size:clamp(22px,2.6vw,30px);font-weight:700;color:var(--head);line-height:1.15}
+.tfinfo .incl{margin-top:4px}
+.tfl{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px}
+.tfl li{display:flex;gap:10px}.tfl li::before{content:"✓";color:var(--link-green);font-weight:800}
+.tfinfo .now{font-size:34px}
+.tfinfo .qty-row{justify-content:flex-start}
+.nut{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.nut th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--head);padding:8px 6px}
+.nut th:last-child,.nut td:last-child,.nut td:nth-child(2){text-align:right}
+.nut td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.nut tr:nth-child(-n+3) td{font-weight:600}
+.tf-sub{color:var(--muted);font-size:13px;margin-top:6px}
+@media (max-width:760px){.tfcard{grid-template-columns:1fr;text-align:center!important}.tfinfo .qty-row{justify-content:center}.tfl{text-align:left}.price-line{flex-wrap:wrap}}
 </style>
 
 <script>/* ?embed=products shows only the product bundles and cart, for use inside other pages (e.g. /watch) */
@@ -419,7 +459,7 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#shop">Shop</a></li>
-      <li><a href="#science">The Science</a></li>
+      <li><a href="#science">What's Inside</a></li>
       <li><a href="#how">How to Use</a></li>
       <li><a href="https://dylanrullan.vercel.app/">Clinic</a></li>
       <li><a href="#contact">Contact Us</a></li>
@@ -436,83 +476,40 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
 <main>
 <section class="hero">
   <div class="wrap">
-    <div class="hero-art">
+    <div class="hero-art tf">
       <div class="disc" aria-hidden="true"></div>
-      <figure class="hero-side"><img src="images/shop/arteries.jpg" alt="Illustration of arteries narrowed by plaque build-up" width="800" height="800"><figcaption>HEART HEALTH STARTS DAILY</figcaption></figure>
-      <img class="hero-products" src="images/shop/hero-products.webp" alt="Amare Triangle of Health Xtreme: Nitro Xtreme, Sunrise box and pouch, and Sunset softgels" width="1163" height="513">
-      <h2 class="hero-title"><span>The</span> Triangle of Health</h2>
-      <div class="hero-hand" aria-hidden="true">Morning, noon &amp; night</div>
+      <img class="tf-bottle" src="images/shop/tf-max.webp" alt="4Life Transfer Factor Max bottle, 120 veggie capsules" width="426" height="900">
+      <div class="tf-badge" aria-hidden="true"><b>900</b><span>mg transfer<br>factors daily</span></div>
+      <h2 class="hero-title"><span>4Life</span> Transfer Factor Max</h2>
+      <div class="hero-hand" aria-hidden="true">Live life to the max</div>
     </div>
     <div class="hero-copy">
-      <h1>Daily nutrition, built for your whole body.</h1>
-      <p class="lead">Fill your nutritional gaps with the Triangle of Health: 22 plant-based superfoods in the morning, nitric oxide support through the day, and omega-3s at night. Recommended by Dr. Dylan Thor R. Rullan.</p>
-      <a class="btn btn-red" href="#shop">Shop Now</a>
-      <a class="nobel" href="#science">
-        <img src="images/shop/nobel-medal.webp" alt="Nobel Prize medal" width="400" height="394">
-        <span><b>Built on Nobel Prize–winning science</b>The 1998 Nobel Prize in Physiology or Medicine honoured the discovery of nitric oxide's role in the body, the science behind Nitro.</span>
-      </a>
-      <div class="inline-review">
-        <span class="avatar" style="background:#2F7A55">AM</span>
-        <div><div class="stars" aria-label="5 out of 5">★★★★★</div><q>Sunrise is now part of my breakfast and Dr. Rullan explained exactly how to take all three. Simple routine, easy to stick to.</q><small>Ana M. · Triangle of Health <em style="font-style:normal;background:var(--yellow-soft);border-radius:4px;padding:0 5px;font-weight:600">sample</em></small></div>
-      </div>
+      <h1>Premium daily support for your immune system.*</h1>
+      <p class="lead">4Life Transfer Factor Max combines 900 mg of transfer factors from colostrum, egg yolk and plant-based PhytoFactor™ with zinc, vitamin C, vitamin D, IP-6 and a five-mushroom blend. Recommended by Dr. Dylan Thor R. Rullan.</p>
+      <div class="price-line"><span class="now">₱9,250</span><span class="pl-note">120 veggie capsules · 30-day supply<br><b>Free shipping nationwide</b></span></div>
+      <button class="btn btn-red" type="button" data-add="tfmax">Add to Cart</button>
+      <a class="btn btn-line" href="#science" style="margin-left:8px">What's inside</a>
+      <p class="hero-fine">*Zinc, vitamin C and vitamin D contribute to the normal functioning of the immune system.</p>
     </div>
   </div>
 </section>
 
 <div class="marquee" aria-label="Product qualities">
   <div class="marquee-track">
-    <span class="m-item"><svg><use href="#i-leaf"/></svg>Non-GMO</span>
-    <span class="m-item"><svg><use href="#i-shield"/></svg>Gluten-free</span>
-    <span class="m-item"><svg><use href="#i-check"/></svg>Soy &amp; dairy-free</span>
+    <span class="m-item"><svg><use href="#i-shield"/></svg><b>900 mg</b>&nbsp;transfer factors daily</span>
+    <span class="m-item"><svg><use href="#i-leaf"/></svg>Plant-based PhytoFactor™</span>
+    <span class="m-item"><svg><use href="#i-sun"/></svg>Zinc · Vitamin C · Vitamin D</span>
+    <span class="m-item"><svg><use href="#i-flask"/></svg>IP-6 + 5 mushrooms</span>
+    <span class="m-item"><svg><use href="#i-check"/></svg>120 veggie capsules</span>
     <span class="m-item"><svg><use href="#i-steth"/></svg>Doctor-recommended</span>
-    <span class="m-item"><svg><use href="#i-sun"/></svg><b>22</b>&nbsp;plant-based superfoods</span>
-    <span class="m-item"><svg><use href="#i-heart"/></svg><b>500 mg</b>&nbsp;omega-3s daily</span>
-    <span class="m-item"><svg><use href="#i-flask"/></svg>GMP-manufactured</span>
-    <span class="m-item"><svg><use href="#i-truck"/></svg>Fast &amp; secure shipping</span>
-    <span class="m-item" aria-hidden="true"><svg><use href="#i-leaf"/></svg>Non-GMO</span>
-    <span class="m-item" aria-hidden="true"><svg><use href="#i-shield"/></svg>Gluten-free</span>
-    <span class="m-item" aria-hidden="true"><svg><use href="#i-check"/></svg>Soy &amp; dairy-free</span>
+    <span class="m-item"><svg><use href="#i-truck"/></svg>Free shipping</span>
+    <span class="m-item" aria-hidden="true"><svg><use href="#i-shield"/></svg><b>900 mg</b>&nbsp;transfer factors daily</span>
+    <span class="m-item" aria-hidden="true"><svg><use href="#i-leaf"/></svg>Plant-based PhytoFactor™</span>
+    <span class="m-item" aria-hidden="true"><svg><use href="#i-sun"/></svg>Zinc · Vitamin C · Vitamin D</span>
+    <span class="m-item" aria-hidden="true"><svg><use href="#i-flask"/></svg>IP-6 + 5 mushrooms</span>
+    <span class="m-item" aria-hidden="true"><svg><use href="#i-check"/></svg>120 veggie capsules</span>
     <span class="m-item" aria-hidden="true"><svg><use href="#i-steth"/></svg>Doctor-recommended</span>
-    <span class="m-item" aria-hidden="true"><svg><use href="#i-sun"/></svg><b>22</b>&nbsp;plant-based superfoods</span>
-    <span class="m-item" aria-hidden="true"><svg><use href="#i-heart"/></svg><b>500 mg</b>&nbsp;omega-3s daily</span>
-    <span class="m-item" aria-hidden="true"><svg><use href="#i-flask"/></svg>GMP-manufactured</span>
-    <span class="m-item" aria-hidden="true"><svg><use href="#i-truck"/></svg>Fast &amp; secure shipping</span>
-  </div>
-</div>
-
-<section id="videos" style="padding-block:40px">
-  <div class="wrap">
-    <div class="panel">
-      <h2 class="up">Don't Take Our Word For It!</h2>
-      <p class="sub-c">Customers share their experience with the Triangle of Health, in their own words.</p>
-      <div class="carousel" data-carousel>
-        <button class="arrow prev" type="button" aria-label="Previous videos"><svg><use href="#i-left"/></svg></button>
-        <div class="track">
-          <figure class="vid"><video controls playsinline preload="none" poster="images/../videos/story-1.jpg"><source src="videos/story-1.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption><b>Customer story</b>Daily routine with the Triangle of Health</figcaption></figure>
-          <figure class="vid"><video controls playsinline preload="none" poster="images/../videos/story-2.jpg"><source src="videos/story-2.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption><b>Noel Kunanan, 38</b>Heart enlargement</figcaption></figure>
-          <figure class="vid"><video controls playsinline preload="none" poster="images/../videos/story-4.jpg"><source src="videos/story-4.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption><b>Customer story</b>Respiratory illness & daily routine</figcaption></figure>
-        </div>
-        <button class="arrow next" type="button" aria-label="Next videos"><svg><use href="#i-right"/></svg></button>
-      </div>
-      <p class="vid-note"><b>Please note:</b> these are personal experiences and results vary. Food supplements are not medicines. Keep taking any medicine your doctor prescribed, and talk to your doctor before making changes.</p>
-      <div class="center-btn"><a class="btn btn-red" href="https://www.tiktok.com/@docdyofficial" target="_blank" rel="noopener">See More on TikTok</a></div>
-    </div>
-  </div>
-</section>
-
-<div class="offers">
-  <div class="wrap ogrid">
-    <div class="otile t1">
-      <h3>Start your daily routine with The Triangle of Health Nitro FX, our everyday pack.</h3>
-      <button class="btn btn-red btn-sm" type="button" data-add="fx">Get Nitro FX Pack</button>
-      <img src="images/shop/hero-products.webp" alt="" width="1163" height="513">
-    </div>
-    <div class="otile t2">
-      <span class="badge"><span><b>FREE</b>CONSULT</span></span>
-      <h3>Stock up on 3 months of Nitro Xtreme and get a free 15-minute consult with Dr. Rullan.</h3>
-      <button class="btn btn-red btn-sm" type="button" data-add="m3x">Get 3 Months + Free Consult</button>
-      <img src="images/shop/hero-products.webp" alt="" width="1163" height="513">
-    </div>
+    <span class="m-item" aria-hidden="true"><svg><use href="#i-truck"/></svg>Free shipping</span>
   </div>
 </div>
 
@@ -524,13 +521,12 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
       <div class="sig"><b>Dr. Dylan Thor R. Rullan</b>Integrative &amp; Naturopathic Medicine</div>
     </div>
     <div>
-      <h2>You're in Good Hands. Here's Why Dr. Rullan Recommends the Triangle of Health.</h2>
-      <p class="quote">"Many of my patients eat well and still come up short on key nutrients. The Triangle of Health gives them a simple daily routine that covers the basics, so our consultations can focus on the root cause."</p>
-      <span class="draft">DRAFT QUOTE · for Dr. Rullan to approve</span>
+      <h2>How does your immune system support you every day?</h2>
+      <p class="quote">Your immune system is a coordinated network of barriers, cells and signals, from your skin and mucous membranes to your white blood cells, that helps your body handle everyday challenges. Balanced nutrition, regular activity and good rest help it keep working normally. Transfer Factor Max adds targeted nutrients to that daily routine.</p>
       <div class="ilist">
-        <div><span class="ring"><svg><use href="#i-sun"/></svg></span><span><h3>Antioxidant Morning</h3><p>Sunrise blends wild Alaskan blueberries and 21 more superfoods with 16 vitamins and nutrients.</p></span></div>
-        <div><span class="ring" style="border-color:var(--red);color:var(--red)"><svg><use href="#i-drop"/></svg></span><span><h3>Nitric Oxide Support</h3><p>Nitro Xtreme's noni is a natural source of nitrates, which the body turns into nitric oxide to support healthy blood flow.</p></span></div>
-        <div><span class="ring" style="border-color:var(--yellow-ink);color:var(--yellow-ink)"><svg><use href="#i-moon"/></svg></span><span><h3>Overnight Cell Care</h3><p>Sunset delivers 500 mg omega-3s, annatto tocotrienols and natural astaxanthin while you rest.</p></span></div>
+        <div><span class="ring"><svg><use href="#i-shield"/></svg></span><span><h3>4Life Tri-Factor® Formula · 600 mg</h3><p>Transfer factors from cow colostrum and egg yolk, the foundation of 4Life's formulas.</p></span></div>
+        <div><span class="ring" style="border-color:var(--link-green);color:var(--link-green)"><svg><use href="#i-leaf"/></svg></span><span><h3>PhytoFactor™ · 300 mg</h3><p>4Life's first plant-based (vegan) source of transfer factor proteins and peptides, from <i>Brassica napus</i> seed.</p></span></div>
+        <div><span class="ring" style="border-color:var(--red);color:var(--red)"><svg><use href="#i-sun"/></svg></span><span><h3>Zinc, vitamin C &amp; vitamin D</h3><p>Contribute to the normal functioning of the immune system. Zinc and vitamin C also help protect cells from oxidative stress.</p></span></div>
       </div>
     </div>
   </div>
@@ -538,97 +534,67 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
 
 <section class="science" id="science">
   <div class="wrap">
-    <h2 class="up">Backed by Science. Built for Daily Life.</h2>
-    <p class="sub-c">Highlights from the Kyäni Science White Paper behind each corner of the Triangle of Health.</p>
+    <h2 class="up">What Does Transfer Factor Max Offer?</h2>
+    <p class="sub-c">One daily dose of four capsules, built on 4Life's Tri-Factor® Formula.</p>
     <div class="stats">
-      <div class="stat"><b style="color:var(--red)">1998</b><span>Nobel Prize in Medicine for discovering the role of nitric oxide</span></div>
-      <div class="stat"><b style="color:var(--yellow-ink)">16</b><span>vitamins and nutrients in Sunrise</span></div>
-      <div class="stat"><b style="color:var(--link-green)">500 mg</b><span>omega-3s per daily serving of Sunset</span></div>
-      <div class="stat"><b style="color:var(--head)">112,000+</b><span>published scientific papers on nitric oxide</span></div>
+      <div class="stat"><b style="color:var(--red)">900 mg</b><span>transfer factors per daily dose (600 mg Tri-Factor + 300 mg PhytoFactor)</span></div>
+      <div class="stat"><b style="color:var(--yellow-ink)">250%</b><span>of the reference intake of vitamin C (200 mg)</span></div>
+      <div class="stat"><b style="color:var(--link-green)">200%</b><span>of the reference intake of vitamin D (10 µg)</span></div>
+      <div class="stat"><b style="color:var(--head)">100%</b><span>of the reference intake of zinc (10 mg)</span></div>
     </div>
     <div class="sgrid">
       <article class="scard">
-        <div class="shead" style="background:linear-gradient(135deg,#E0A21C,#C08A10)"><svg><use href="#i-sun"/></svg><div><small>Step 1 · Morning</small><h3>Sunrise</h3></div></div>
+        <div class="shead" style="background:linear-gradient(135deg,#3C5BC2,#21306F)"><svg><use href="#i-shield"/></svg><div><small>600 mg · animal-based</small><h3>Tri-Factor® Formula</h3></div></div>
         <div class="sbody">
           <ul>
-            <li><svg><use href="#i-check"/></svg><span><b>Wild Alaskan blueberries</b> are the foundation. Growing conditions strongly affect antioxidant potential, and wild berries rank among the highest.</span></li>
-            <li><svg><use href="#i-check"/></svg><span>Berries and grapes supply <b>polyphenols, flavonoids and anthocyanins</b> that help defend cells against free-radical damage.</span></li>
-            <li><svg><use href="#i-check"/></svg><span>Generous amounts, not token traces, plus a full spectrum of <b>vitamins</b> to support everyday cell metabolism.</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Transfer factors from <b>cow colostrum (420 mg)</b> and <b>egg yolk (180 mg)</b>.</span></li>
+            <li><svg><use href="#i-check"/></svg><span>The patented formula at the heart of 4Life's Transfer Factor range.</span></li>
           </ul>
-          <div><div class="lbl">Superfoods</div><div class="chips"><span>Wild blueberry</span><span>Pomegranate</span><span>Red raspberry</span><span>Cranberry</span><span>Concord grape</span><span>Grape skin &amp; seed</span><span>Goji</span><span>Aloe vera</span><span>Noni</span></div></div>
-          <div><div class="lbl">Vitamins &amp; nutrients</div><div class="chips"><span>A</span><span>C</span><span>D</span><span>E</span><span>B1</span><span>B2</span><span>B3</span><span>B5</span><span>B6</span><span>B12</span><span>Folic acid</span><span>Biotin</span><span>Taurine</span><span>Inositol</span><span>L-theanine</span><span>Choline</span></div></div>
-          <button class="btn btn-line btn-sm add" type="button" data-add="sunrise">Add Sunrise</button>
+          <div><div class="lbl">Sources</div><div class="chips"><span>Colostrum</span><span>Egg yolk</span></div></div>
         </div>
       </article>
       <article class="scard">
-        <div class="shead" style="background:linear-gradient(135deg,#E2533F,#A92E1C)"><svg><use href="#i-drop"/></svg><div><small>All day · Before each step</small><h3>Nitro Xtreme</h3></div></div>
+        <div class="shead" style="background:linear-gradient(135deg,#3C9468,#173D2D)"><svg><use href="#i-leaf"/></svg><div><small>300 mg · plant-based</small><h3>PhytoFactor™</h3></div></div>
         <div class="sbody">
           <ul>
-            <li><svg><use href="#i-check"/></svg><span><b>Nitric oxide (NO)</b> is a signalling molecule used throughout the body. It helps blood vessels relax, supporting healthy blood flow.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Noni</b> is naturally rich in nitrates and nitrites, the building blocks the body converts into nitric oxide.</span></li>
-            <li><svg><use href="#i-check"/></svg><span>Xtreme adds <b>CoQ10, magnesium, zinc, chromium and niacin</b> to help the body make and use NO, plus an absorption aid.</span></li>
-            <li><svg><use href="#i-check"/></svg><span>Faster onset and longer-lasting than Nitro FX, for <b>demanding days</b>. Made in a GMP facility.</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Plant-based transfer factor proteins and peptides from <b><i>Brassica napus</i> seeds</b>, identified after years of 4Life research.</span></li>
+            <li><svg><use href="#i-check"/></svg><span>Linked to plants' own natural defence systems, and <b>4Life's first vegan source</b> of transfer factor.</span></li>
           </ul>
-          <div><div class="lbl">Key ingredients</div><div class="chips"><span>Noni concentrate</span><span>CoQ10</span><span>Magnesium</span><span>Zinc</span><span>Chromium</span><span>Niacin</span></div></div>
-          <button class="btn btn-line btn-sm add" type="button" data-add="nitro">Add Nitro Xtreme</button>
+          <div><div class="lbl">Source</div><div class="chips"><span>Rapeseed (<i>Brassica napus</i>) protein</span></div></div>
         </div>
       </article>
       <article class="scard">
-        <div class="shead" style="background:linear-gradient(135deg,#3C9468,#173D2D)"><svg><use href="#i-moon"/></svg><div><small>Step 3 · Evening</small><h3>Sunset</h3></div></div>
+        <div class="shead" style="background:linear-gradient(135deg,#7A4BC2,#3F2479)"><svg><use href="#i-flask"/></svg><div><small>Vitamins, IP-6 &amp; mushrooms</small><h3>Support blend</h3></div></div>
         <div class="sbody">
           <ul>
-            <li><svg><use href="#i-check"/></svg><span><b>500 mg omega-3s</b> a day from wild Alaskan sockeye salmon and other wild fish, to rebalance diets heavy in omega-6.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Tocotrienols</b> from South American annatto: a tocopherol-free vitamin E that supports cholesterol levels already in the normal range.</span></li>
-            <li><svg><use href="#i-check"/></svg><span><b>Astaxanthin</b>, the carotenoid that colours sockeye salmon red. Sunset's salmon oil is naturally rich in it, with no synthetic colourant.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Zinc and vitamin D</b> have a role in the process of cell division.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Agaricus blazei</b> helps maintain the body's natural defences.**</span></li>
+            <li><svg><use href="#i-check"/></svg><span>An exclusive combination of <b>IP-6 (300 mg)</b> with a blend of mushrooms.</span></li>
           </ul>
-          <div><div class="lbl">Key ingredients</div><div class="chips"><span>Omega-3 (EPA &amp; DHA)</span><span>Annatto tocotrienols</span><span>Astaxanthin</span><span>Vitamin A</span><span>Vitamin D3</span></div></div>
-          <button class="btn btn-line btn-sm add" type="button" data-add="sunset">Add Sunset</button>
+          <div><div class="lbl">Blend</div><div class="chips"><span>IP-6</span><span>Shiitake</span><span>Maitake</span><span>Agaricus</span><span>Cordyceps</span><span>Oat seed</span><span>Baker's yeast</span></div></div>
         </div>
       </article>
     </div>
-    <div class="together">
-      <div class="tg"><span class="pair"><i style="background:#D9412E"></i><i style="background:#F2B630"></i><i style="background:#2F7A55"></i></span><div><b>Nitro opens the way</b><span>Nitric oxide supports blood flow, helping Sunrise and Sunset nutrients reach cells throughout the body.</span></div></div>
-      <div class="tg"><span class="pair"><i style="background:#F2B630"></i><i style="background:#D9412E"></i></span><div><b>Pomegranate protects NO</b><span>Nobel laureate Dr. Louis Ignarro showed pomegranate juice helps protect nitric oxide.</span></div></div>
-      <div class="tg"><span class="pair"><i style="background:#2F7A55"></i><i style="background:#F2B630"></i></span><div><b>Day and night antioxidants</b><span>Sunrise covers the day with berry antioxidants. Sunset continues overnight with astaxanthin and vitamin E.</span></div></div>
-    </div>
-    <p class="src">Source: Kyäni Science White Paper (US formulas; some countries vary). These statements have not been evaluated by the FDA. Not intended to diagnose, treat, cure or prevent any disease.</p>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="panel">
-      <h2 class="up">Made With Your Health &amp; Lifestyle in Mind.</h2>
-      <p class="sub-c">We didn't stop at one supplement. We combined superfoods, nitric oxide support and omega-3s into one simple daily system.</p>
-      <div class="carousel" data-carousel>
-        <button class="arrow prev" type="button" aria-label="Previous reviews"><svg><use href="#i-left"/></svg></button>
-        <div class="track" id="reviewTrack"></div>
-        <button class="arrow next" type="button" aria-label="Next reviews"><svg><use href="#i-right"/></svg></button>
-      </div>
-      <p class="sample-note"><span>Sample</span>Placeholder reviews and photos. Replace with real, consented customer reviews before launch.</p>
-      <div class="center-btn"><a class="btn btn-red" href="#videos">See More Reviews</a></div>
-    </div>
+    <p class="src">*Zinc, vitamin C and vitamin D contribute to the normal functioning of the immune system. **Hetland G. et al. "Effects of the medicinal mushroom Agaricus blazei Murill on immunity." Scandinavian Journal of Immunology 68(4), 2008: 363–70. Source: 4Life Transfer Factor Max product information (EU, 2026). Food supplement: not intended to diagnose, treat, cure or prevent any disease.</p>
   </div>
 </section>
 
 <section id="shop" style="padding-top:8px">
   <div class="wrap">
-    <h2 class="up">Check Out Our Triangle of Health Bundles!</h2>
-    <p class="sub-c">Every pack includes all three steps. The longer the pack, the more you save.</p>
-    <div class="pgrid" id="pgrid"></div>
-    <div class="singles" id="singles"></div>
-    <p class="sample-note"><span>Sample prices</span>Set your real prices and pack contents in the SHOP settings before launch.</p>
+    <h2 class="up">Order Transfer Factor Max</h2>
+    <p class="sub-c">One bottle is a 30-day supply. Delivered free anywhere in the Philippines.</p>
+    <div class="pgrid one" id="pgrid"></div>
   </div>
 </section>
 
 <section id="how" style="padding-top:0">
   <div class="wrap">
-    <h2 class="up">How to Take the Triangle of Health</h2>
-    <p class="sub-c">Under two minutes a day. Take Nitro first each time, then the next step.</p>
+    <h2 class="up">How to Take Transfer Factor Max</h2>
+    <p class="sub-c">Four capsules a day. For best results, take them with food.</p>
     <div class="rsteps">
-      <div class="rstep"><span class="bar" style="background:#F2B630"></span><div class="time" style="color:var(--yellow-ink)">Morning</div><div class="clock">With breakfast</div><ol><li><b>1 mL Nitro Xtreme</b> under the tongue. Hold 20 seconds.</li><li><b>1 Sunrise pouch</b> alone or in a smoothie, juice or water.</li></ol></div>
-      <div class="rstep"><span class="bar" style="background:#D9412E"></span><div class="time" style="color:var(--red)">Noon</div><div class="clock">4–5 hours later</div><ol><li><b>1 mL Nitro Xtreme</b> under the tongue, ideally before lunch.</li></ol></div>
-      <div class="rstep"><span class="bar" style="background:#2F7A55"></span><div class="time" style="color:var(--link-green)">Evening</div><div class="clock">With dinner</div><ol><li><b>1 mL Nitro Xtreme</b> under the tongue.</li><li><b>3 Sunset softgels</b> with your evening meal.</li></ol></div>
+      <div class="rstep"><span class="bar" style="background:#3C5BC2"></span><div class="time" style="color:#3C5BC2">Daily dose</div><div class="clock">4 veggie capsules</div><ol><li>Take <b>four (4) capsules</b> a day.</li><li>Swallow with <b>240 mL of water</b>.</li></ol></div>
+      <div class="rstep"><span class="bar" style="background:#D9412E"></span><div class="time" style="color:var(--red)">With food</div><div class="clock">For best results</div><ol><li>Take with a meal. Many people split it: <b>2 capsules with breakfast, 2 with dinner</b>.</li></ol></div>
+      <div class="rstep"><span class="bar" style="background:#2F7A55"></span><div class="time" style="color:var(--link-green)">30 days</div><div class="clock">Per bottle</div><ol><li><b>120 capsules = 30 daily doses.</b></li><li>Do not exceed the recommended daily dose. Store in a cool, dry place.</li></ol></div>
     </div>
   </div>
 </section>
@@ -636,19 +602,36 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
 <section style="padding-top:0">
   <div class="wrap two">
     <div id="ingredients">
-      <h2>What's Inside</h2>
-      <details class="acc" open id="acc-sunrise"><summary><span><span class="acc-dot" style="background:#F2B630"></span>Sunrise · superfood drink</span></summary><div class="acc-body">22 plant-based superfoods built on wild Alaskan blueberries, with pomegranate, red raspberry, cranberry, Concord grape, grape skin and seed, wolfberry (goji), aloe vera and noni.<ul><li>Vitamins A, C, D, E, B1, B2, B3, B5, B6, B12, folic acid and biotin</li><li>Taurine, inositol, L-theanine and choline</li><li>Serving: 1 pouch each morning</li></ul></div></details>
-      <details class="acc" id="acc-nitro"><summary><span><span class="acc-dot" style="background:#D9412E"></span>Nitro Xtreme · sublingual liquid</span></summary><div class="acc-body">Concentrated noni fruit (Morinda citrifolia), a natural source of nitrates and nitrites, plus:<ul><li>CoQ10</li><li>Magnesium, zinc and chromium</li><li>Niacin (vitamin B3)</li><li>Serving: 1 mL under the tongue, up to 3 times a day</li></ul></div></details>
-      <details class="acc" id="acc-sunset"><summary><span><span class="acc-dot" style="background:#2F7A55"></span>Sunset · softgels</span></summary><div class="acc-body"><ul><li>500 mg omega-3s (EPA and DHA) from wild Alaskan sockeye salmon and other wild fish</li><li>Tocopherol-free tocotrienols (vitamin E) from annatto</li><li>Natural astaxanthin</li><li>Vitamins A and D3</li><li>Serving: 3 softgels with your evening meal</li></ul></div></details>
-      <div class="free-of"><span>Non-GMO</span><span>Gluten-free</span><span>Soy-free</span><span>Dairy-free</span><span>No artificial preservatives</span><span>No artificial colors or flavors</span></div>
+      <h2>Nutrition Information</h2>
+      <p class="tf-sub">Daily dose: 4 capsules · 30 doses per container</p>
+      <table class="nut">
+        <thead><tr><th>Amount per daily dose</th><th></th><th>% RI*</th></tr></thead>
+        <tbody>
+          <tr><td>Zinc</td><td>10 mg</td><td>100%</td></tr>
+          <tr><td>Vitamin C</td><td>200 mg</td><td>250%</td></tr>
+          <tr><td>Vitamin D</td><td>10 µg</td><td>200%</td></tr>
+          <tr><td>Colostrum</td><td>420 mg</td><td>–</td></tr>
+          <tr><td>Egg yolk</td><td>180 mg</td><td>–</td></tr>
+          <tr><td><i>Brassica napus</i></td><td>300 mg</td><td>–</td></tr>
+          <tr><td>Inositol hexaphosphate (IP-6)</td><td>300 mg</td><td>–</td></tr>
+          <tr><td>Shiitake</td><td>70 mg</td><td>–</td></tr>
+          <tr><td>Oat seed</td><td>55.2 mg</td><td>–</td></tr>
+          <tr><td>Baker's yeast</td><td>30 mg</td><td>–</td></tr>
+          <tr><td>Maitake</td><td>20 mg</td><td>–</td></tr>
+          <tr><td>Agaricus</td><td>12.4 mg</td><td>–</td></tr>
+          <tr><td>Cordyceps</td><td>12.4 mg</td><td>–</td></tr>
+        </tbody>
+      </table>
+      <p class="tf-sub">*RI: reference intake</p>
+      <details class="acc"><summary>Full ingredients list</summary><div class="acc-body">4Life Tri-Factor® Formula (made from colostrum (<b>milk</b>) and <b>egg</b> yolk), glazing agent (hydroxypropyl methylcellulose), PhytoFactor™ [rapeseed (<i>Brassica napus</i>) protein], inositol hexaphosphate, L-ascorbic acid, zinc gluconate, shiitake (<i>Lentinus edodes</i>) fruiting body extract, oat (<i>Avena sativa</i>) seed extract, baker's yeast (<i>Saccharomyces cerevisiae</i>) fermentate, maitake (<i>Grifola frondosa</i>) fruiting body extract, almond mushroom (<i>Agaricus blazei</i>) fruiting body extract, caterpillar fungus (<i>Cordyceps sinensis</i>) mycelia extract, and cholecalciferol.<p style="margin:10px 0 0"><b>Contains milk and egg.</b></p></div></details>
     </div>
     <div id="faq">
       <h2>FAQs</h2>
-      <details class="acc"><summary>Can I take the Triangle of Health with my medication?</summary><div class="acc-body">Check with your doctor first, especially if you take blood thinners, diabetes or blood-pressure medication, or are pregnant or breastfeeding. You can book a consultation with Dr. Rullan to review your medication.</div></details>
-      <details class="acc"><summary>Why take Nitro before the other two?</summary><div class="acc-body">Nitro supports nitric oxide production, which helps with nutrient delivery. Taking it first prepares your body for Sunrise in the morning and Sunset in the evening.</div></details>
-      <details class="acc"><summary>When will I notice a difference?</summary><div class="acc-body">Everyone is different. Nutritional support works best taken consistently, so we suggest at least one full month alongside a balanced diet and regular activity.</div></details>
-      <details class="acc"><summary>How do I pay, and how is it delivered?</summary><div class="acc-body">Place your order here, then the clinic confirms stock, shipping fee and payment by message. We accept GCash, bank transfer and cash on delivery in selected areas.</div></details>
-      <details class="acc"><summary>Is this a medicine?</summary><div class="acc-body">No. These are food supplements, not intended to diagnose, treat, cure or prevent any disease.</div></details>
+      <details class="acc" open><summary>Who is Transfer Factor Max for?</summary><div class="acc-body">Adults who want to add immune-system nutrients to a healthy lifestyle. Food supplements are not a substitute for a varied, balanced diet. If you're pregnant, breastfeeding, taking medication or managing a health condition, ask your doctor first. You can book a ₱500 consultation with Dr. Rullan.</div></details>
+      <details class="acc"><summary>Can I take it with my medication?</summary><div class="acc-body">Check with your doctor before you start, and keep taking any medicine your doctor prescribed. Dr. Rullan can review your medicines and supplements in a consultation.</div></details>
+      <details class="acc"><summary>Is it suitable if I'm allergic to milk or egg?</summary><div class="acc-body">No. The Tri-Factor® Formula is made from cow colostrum (milk) and egg yolk.</div></details>
+      <details class="acc"><summary>How do I pay, and how is it delivered?</summary><div class="acc-body">Place your order here, then the clinic confirms stock and payment by message. We accept GCash, bank transfer and cash on delivery in selected areas. Shipping is free.</div></details>
+      <details class="acc"><summary>Is this a medicine?</summary><div class="acc-body">No. It is a food supplement and is not intended to diagnose, treat, cure or prevent any disease.</div></details>
     </div>
   </div>
 </section>
@@ -677,12 +660,12 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
           <a href="https://www.youtube.com/@dyllanthorvrullan4190" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor"/></svg></a>
         </div>
       </div>
-      <div><h4>Quick Links</h4><ul><li><a href="https://dylanrullan.vercel.app/">Clinic Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#ingredients">Nutrition Information</a></li><li><a href="https://dylanrullan.vercel.app/#book">Book a Consult</a></li><li><a href="#videos">Reviews</a></li></ul></div>
+      <div><h4>Quick Links</h4><ul><li><a href="https://dylanrullan.vercel.app/">Clinic Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#ingredients">Nutrition Information</a></li><li><a href="https://dylanrullan.vercel.app/#book">Book a Consult</a></li><li><a href="/webinar">Free Webinar</a></li></ul></div>
       <div><h4>More Info</h4><ul><li><a href="#faq">FAQs</a></li><li><a href="#contact">Privacy Policy</a></li><li><a href="#contact">Terms &amp; Conditions</a></li></ul></div>
     </div>
     <div class="legal">
-      <p><b>MAHALAGANG PAALALA:</b> Ang Amare Sunrise, Sunset at Nitro Xtreme ay hindi gamot at hindi dapat gamiting panggamot sa anumang uri ng sakit. <b>No approved therapeutic claims.</b></p>
-      <p>These statements have not been evaluated by the Food and Drug Administration. Not intended to diagnose, treat, cure or prevent any disease. Amare, Sunrise, Sunset, Nitro Xtreme and Triangle of Health are trademarks of Amare Global. Sold by an independent distributor.</p>
+      <p><b>MAHALAGANG PAALALA:</b> Ang 4Life Transfer Factor Max ay hindi gamot at hindi dapat gamiting panggamot sa anumang uri ng sakit. <b>No approved therapeutic claims.</b></p>
+      <p>4Life® products are not intended to diagnose, treat, cure or prevent any disease. Do not exceed the recommended daily dose. Food supplements should not be used as a substitute for a varied and balanced diet or a healthy lifestyle. Keep out of reach of children. 4Life, Transfer Factor, Tri-Factor and PhytoFactor are trademarks of 4Life Trademarks, LLC. Sold by an independent 4Life distributor.</p>
     </div>
     <p class="fbot">© 2026 Dr. Dylan Thor R. Rullan. All rights reserved.</p>
   </div>
@@ -705,26 +688,13 @@ const SHOP = {
   phone: "+63 956 493 2212",
   whatsapp: "639564932212",
   email: "dylanthor37@gmail.com",
-  freeShipFrom: 5000,
-  shippingFee: 150,
+  freeShipFrom: 0,          // 0 = shipping is always free
+  shippingFee: 0,
   bundles: [
-    { id:"fx", name:"The Triangle of Health Nitro FX", incl:"30 Sunrise pouches · 90 Sunset softgels · 1 Nitro FX (56 mL)", price:10500, compare:10750, img:"images/shop/bundle-fx.jpg", tag:"", note:"" },
-    { id:"xtreme", name:"The Triangle of Health Nitro Xtreme", incl:"30 Sunrise pouches · 90 Sunset softgels · 1 Nitro Xtreme (56 mL)", price:10500, compare:11000, img:"images/shop/bundle-xtreme.jpg", tag:"Most popular", note:"+ Free shipping" },
-    { id:"m3x", name:"3-Month Triangle of Health Nitro Xtreme", incl:"3 × The Triangle of Health Nitro Xtreme packs", price:29900, compare:33000, img:"images/shop/bundle-3m-xtreme.jpg", tag:"Best value", note:"+ Free consult" }
+    { id:"tfmax", name:"4Life Transfer Factor Max", incl:"120 veggie capsules · 30-day supply", price:9250, compare:0, img:"images/shop/tf-max.webp", tag:"Doctor-recommended", note:"Free shipping" }
   ],
-  singles: [
-    { id:"sunrise", name:"Sunrise", sub:"30 pouches", price:2650, color:"#F2B630", icon:"i-sun", ink:"#173D2D" },
-    { id:"nitro", name:"Nitro Xtreme", sub:"56 mL bottle", price:1650, color:"#D9412E", icon:"i-drop", ink:"#fff" },
-    { id:"sunset", name:"Sunset", sub:"90 softgels", price:1850, color:"#2F7A55", icon:"i-moon", ink:"#F2B630" }
-  ],
-  reviews: [
-    { n:"Ana M.", c:"#2F7A55", p:"Triangle of Health", q:"Sunrise has become part of my breakfast. Easy to mix and it tastes good in a smoothie.", img:"images/shop/lifestyle-1.jpg" },
-    { n:"Ramon B.", c:"#D9412E", p:"Triangle of Health Nitro Xtreme", q:"Simple routine: morning, noon, night. Dr. Rullan explained exactly how to take it.", img:"images/shop/lifestyle-2.jpg" },
-    { n:"Joy T.", c:"#C08A10", p:"Triangle of Health Nitro FX", q:"Ordering was easy and the clinic followed up after my first week.", img:"images/shop/lifestyle-3.jpg" },
-    { n:"Mark D.", c:"#4A5550", p:"3-Month Nitro Xtreme", q:"I take Nitro before my workouts. The whole family is on the Triangle of Health now.", img:"images/shop/lifestyle-4.jpg" },
-    { n:"Liza C.", c:"#2F7A55", p:"Sunset", q:"Three softgels with dinner is easy to remember. Nice to have omega-3s covered.", img:"images/shop/lifestyle-5.jpg" },
-    { n:"Paolo R.", c:"#D9412E", p:"Triangle of Health Nitro Xtreme", q:"Well packed and delivered on time. Clear instructions in the box.", img:"images/shop/lifestyle-6.jpg" }
-  ]
+  singles: [],
+  reviews: []
 };
 
 const $=s=>document.querySelector(s);
@@ -742,7 +712,7 @@ $("#menuBtn").addEventListener("click",()=>{const o=$("#navLinks").classList.tog
 document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>$("#navLinks").classList.remove("open")));
 
 /* ---- Reviews carousel ---- */
-$("#reviewTrack").innerHTML=SHOP.reviews.map(r=>`<article class="rv"><img src="${r.img}" alt="" loading="lazy" width="700" height="700"><div class="rv-b"><div class="who"><span class="avatar" style="background:${r.c}">${r.n.split(" ").map(x=>x[0]).join("")}</span><div><b>${r.n}</b><small>${r.p}</small></div></div><div class="stars" aria-label="5 out of 5">★★★★★</div><q>${r.q}</q></div></article>`).join("");
+if($("#reviewTrack"))$("#reviewTrack").innerHTML=SHOP.reviews.map(r=>`<article class="rv"><img src="${r.img}" alt="" loading="lazy" width="700" height="700"><div class="rv-b"><div class="who"><span class="avatar" style="background:${r.c}">${r.n.split(" ").map(x=>x[0]).join("")}</span><div><b>${r.n}</b><small>${r.p}</small></div></div><div class="stars" aria-label="5 out of 5">★★★★★</div><q>${r.q}</q></div></article>`).join("");
 document.querySelectorAll("[data-carousel]").forEach(c=>{
   const t=c.querySelector(".track"),p=c.querySelector(".prev"),n=c.querySelector(".next");
   const step=()=>{const f=t.firstElementChild;return f?f.getBoundingClientRect().width+18:300};
@@ -756,15 +726,14 @@ document.querySelectorAll("[data-carousel]").forEach(c=>{
 const pq={};
 function renderProducts(){
   $("#pgrid").innerHTML=SHOP.bundles.map(b=>{
-    pq[b.id]=pq[b.id]||1;const save=b.compare-b.price;
-    return `<article class="pcard"><div class="pimg"><img src="${b.img}" alt="${b.name}" loading="lazy" width="800" height="800">${b.tag?`<div class="top-tag">${b.tag}</div>`:""}<span class="save-badge"><span>Save<b>${peso(save)}</b></span></span>
-      <div class="icons3"><span title="Sunrise"><svg><use href="#i-sun"/></svg></span><span title="Nitro Xtreme"><svg><use href="#i-drop"/></svg></span><span title="Sunset"><svg><use href="#i-moon"/></svg></span></div></div>
-      <h3>${b.name}</h3><div class="incl">${b.incl}</div>
-      <div class="savetxt">Save ${peso(save)}!${b.note?" "+b.note:""}</div>
-      <s>${peso(b.compare)}</s><div class="now">${peso(b.price)}</div>
+    pq[b.id]=pq[b.id]||1;const save=b.compare?b.compare-b.price:0;
+    return `<article class="pcard tfcard"><div class="pimg tf">${b.tag?`<div class="top-tag">${b.tag}</div>`:""}${save?`<span class="save-badge"><span>Save<b>${peso(save)}</b></span></span>`:""}<img src="${b.img}" alt="${b.name}" loading="lazy" width="426" height="900"></div>
+      <div class="tfinfo"><h3>${b.name}</h3><div class="incl">${b.incl}</div>
+      <ul class="tfl"><li>900 mg transfer factors per daily dose</li><li>Zinc, vitamin C &amp; vitamin D for normal immune function*</li><li>PhytoFactor™, IP-6 and a five-mushroom blend</li></ul>
+      ${b.compare?`<s>${peso(b.compare)}</s>`:""}<div class="now">${peso(b.price)}</div>${b.note?`<div class="savetxt">${b.note}</div>`:""}
       <div class="qty-row"><div class="stepper" aria-label="Quantity"><button type="button" data-pq="${b.id}" data-d="-1" aria-label="Decrease">−</button><output id="pq-${b.id}">${pq[b.id]}</output><button type="button" data-pq="${b.id}" data-d="1" aria-label="Increase">+</button></div>
-      <button class="btn btn-red" type="button" data-add="${b.id}" data-useq="1">Shop Now</button></div></article>`}).join("");
-  $("#singles").innerHTML=SHOP.singles.map(s=>`<div class="single"><span class="dotbig" style="background:${s.color};color:${s.ink}"><svg><use href="#${s.icon}"/></svg></span><div><b>${s.name}</b><small>${s.sub}</small><span class="p">${peso(s.price)}</span></div><button class="addmini" type="button" data-add="${s.id}" aria-label="Add ${s.name} to cart"><svg><use href="#i-plus"/></svg></button></div>`).join("");
+      <button class="btn btn-red" type="button" data-add="${b.id}" data-useq="1">Add to Cart</button></div></div></article>`}).join("");
+  const sg=$("#singles");if(sg)sg.innerHTML="";
 }
 document.addEventListener("click",e=>{
   const s=e.target.closest("[data-pq]");
@@ -776,11 +745,11 @@ renderProducts();
 
 /* ---- Cart (kept in this browser) ---- */
 let cart=[],view="cart",lastOrder=null;
-try{const raw=localStorage.getItem("rullan-cart");if(raw)cart=JSON.parse(raw).filter(l=>find(l.id))}catch(e){cart=[]}
-function save(){try{localStorage.setItem("rullan-cart",JSON.stringify(cart))}catch(e){}}
+try{const raw=localStorage.getItem("rullan-cart-tfm");if(raw)cart=JSON.parse(raw).filter(l=>find(l.id))}catch(e){cart=[]}
+function save(){try{localStorage.setItem("rullan-cart-tfm",JSON.stringify(cart))}catch(e){}}
 function addToCart(id,q){const p=find(id);if(!p)return;const l=cart.find(x=>x.id===id);if(l)l.q=Math.min(20,l.q+q);else cart.push({id,q});save();renderCart();toast(`${p.name} added`,true)}
 const subtotal=()=>cart.reduce((s,l)=>s+find(l.id).price*l.q,0);
-const shipping=()=>{const st=subtotal();return st===0||st>=SHOP.freeShipFrom?0:SHOP.shippingFee};
+const shipping=()=>{const st=subtotal();return !SHOP.shippingFee||st===0||st>=SHOP.freeShipFrom?0:SHOP.shippingFee};
 const count=()=>cart.reduce((s,l)=>s+l.q,0);
 function thumb(p){return p.img?`<img src="${p.img}" alt="">`:`<span class="ph" style="background:${p.color};color:${p.ink}"><svg width="26" height="26"><use href="#${p.icon}"/></svg></span>`}
 function renderCart(){
@@ -791,9 +760,9 @@ function renderCart(){
   view="cart";$("#drTitle").textContent="Your Cart";
   if(!cart.length){body.innerHTML=`<div class="empty"><svg><use href="#i-bag"/></svg><p>Your cart is empty.</p><a class="btn btn-red btn-sm" href="#shop" id="contShop" style="margin-top:14px">Continue shopping</a></div>`;foot.innerHTML="";body.querySelector("#contShop").addEventListener("click",closeCart);return}
   const st=subtotal(),left=Math.max(0,SHOP.freeShipFrom-st);
-  body.innerHTML=`<div class="progress">${left?`Add <b>${peso(left)}</b> more for free shipping`:`<b>You get free shipping</b>`}<div class="barwrap"><div class="barfill" style="width:${Math.min(100,st/SHOP.freeShipFrom*100)}%"></div></div></div>`+
+  body.innerHTML=(SHOP.shippingFee?`<div class="progress">${left?`Add <b>${peso(left)}</b> more for free shipping`:`<b>You get free shipping</b>`}<div class="barwrap"><div class="barfill" style="width:${Math.min(100,st/SHOP.freeShipFrom*100)}%"></div></div></div>`:`<div class="progress"><b>Free shipping</b> on every order</div>`)+
     cart.map(l=>{const p=find(l.id);return `<div class="line">${thumb(p)}<div><b>${p.name}</b><small>${peso(p.price)} each</small><div><div class="stepper"><button type="button" data-cq="${l.id}" data-d="-1" aria-label="Decrease">−</button><output>${l.q}</output><button type="button" data-cq="${l.id}" data-d="1" aria-label="Increase">+</button></div></div><button class="rm" type="button" data-rm="${l.id}">Remove</button></div><div class="lp">${peso(p.price*l.q)}</div></div>`}).join("");
-  foot.innerHTML=`<div class="totrow"><span>Subtotal</span><span>${peso(st)}</span></div><div class="totrow"><span>Shipping</span><span>${shipping()?peso(shipping()):"Free"}</span></div><div class="totrow big"><span>Estimated total</span><span>${peso(st+shipping())}</span></div><p class="fine">Taxes, discounts and final shipping are confirmed with your order.</p><button class="btn btn-red btn-block" type="button" id="toCheckout">Check Out</button>`;
+  foot.innerHTML=`<div class="totrow"><span>Subtotal</span><span>${peso(st)}</span></div><div class="totrow"><span>Shipping</span><span>${shipping()?peso(shipping()):"Free"}</span></div><div class="totrow big"><span>Estimated total</span><span>${peso(st+shipping())}</span></div><p class="fine">Your order is confirmed by the clinic by message before you pay.</p><button class="btn btn-red btn-block" type="button" id="toCheckout">Check Out</button>`;
   foot.querySelector("#toCheckout").addEventListener("click",()=>{view="checkout";renderCart()});
 }
 document.addEventListener("click",e=>{
@@ -817,7 +786,7 @@ function renderCheckout(){
     <p class="form-msg" id="coMsg" role="alert"></p>
   </form>`;
   ["name","phone","email","addr","city","prov","notes"].forEach(k=>{const el=$("#co-"+k);if(draft[k])el.value=draft[k];el.addEventListener("input",()=>draft[k]=el.value)});
-  $("#drFoot").innerHTML=`<div class="totrow"><span>Subtotal (${count()} items)</span><span>${peso(st)}</span></div><div class="totrow"><span>Shipping</span><span>${shipping()?peso(shipping()):"Free"}</span></div><div class="totrow big"><span>Total</span><span>${peso(st+shipping())}</span></div><button class="btn btn-red btn-block" type="button" id="placeOrder">Place Order</button><p class="fine">The clinic confirms your order, shipping and payment details by message before anything is charged.</p>`;
+  $("#drFoot").innerHTML=`<div class="totrow"><span>Subtotal (${count()} items)</span><span>${peso(st)}</span></div><div class="totrow"><span>Shipping</span><span>${shipping()?peso(shipping()):"Free"}</span></div><div class="totrow big"><span>Total</span><span>${peso(st+shipping())}</span></div><button class="btn btn-red btn-block" type="button" id="placeOrder">Place Order</button><p class="fine">The clinic confirms your order and payment details by message before anything is charged.</p>`;
   $("#backCart").addEventListener("click",()=>{view="cart";renderCart()});
   $("#placeOrder").addEventListener("click",placeOrder);
 }
@@ -827,7 +796,7 @@ async function placeOrder(){
   let b=false;b=bad("name",v("name").length<2)||b;b=bad("phone",v("phone").replace(/\D/g,"").length<7)||b;b=bad("addr",v("addr").length<5)||b;b=bad("city",!v("city"))||b;
   if(v("email"))b=bad("email",!/^\S+@\S+\.\S+$/.test(v("email")))||b;
   if(b){$("#coMsg").textContent="Fill in the highlighted fields: name, mobile, address and city are needed for delivery.";return}
-  const d=new Date(),ref="TOH-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  const d=new Date(),ref="TFM-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
   const order={ref,items:cart.map(l=>({...l,name:find(l.id).name,price:find(l.id).price})),subtotal:subtotal(),shipping:shipping(),name:v("name"),phone:v("phone"),email:v("email"),addr:`${v("addr")}, ${v("city")}${v("prov")?", "+v("prov"):""}`,pay:document.querySelector('input[name="pay"]:checked').value,notes:v("notes"),sent:false};
   const btn=$("#placeOrder");btn.disabled=true;btn.textContent="Placing order…";
   try{
@@ -840,11 +809,11 @@ async function placeOrder(){
   }catch(e){}
   lastOrder=order;cart=[];save();view="done";renderCart();
 }
-function orderText(o){return `New order ${o.ref} – Triangle of Health\n${o.items.map(i=>`${i.q} × ${i.name} (${peso(i.price*i.q)})`).join("\n")}\nSubtotal: ${peso(o.subtotal)}\nShipping: ${o.shipping?peso(o.shipping):"Free"}\nTotal: ${peso(o.subtotal+o.shipping)}\nPayment: ${o.pay}\n\nName: ${o.name}\nMobile: ${o.phone}${o.email?"\nEmail: "+o.email:""}\nAddress: ${o.addr}${o.notes?"\nNotes: "+o.notes:""}`}
+function orderText(o){return `New order ${o.ref} – 4Life Transfer Factor Max\n${o.items.map(i=>`${i.q} × ${i.name} (${peso(i.price*i.q)})`).join("\n")}\nSubtotal: ${peso(o.subtotal)}\nShipping: ${o.shipping?peso(o.shipping):"Free"}\nTotal: ${peso(o.subtotal+o.shipping)}\nPayment: ${o.pay}\n\nName: ${o.name}\nMobile: ${o.phone}${o.email?"\nEmail: "+o.email:""}\nAddress: ${o.addr}${o.notes?"\nNotes: "+o.notes:""}`}
 function esc(s){return s.replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))}
 function renderDone(){
   const o=lastOrder;$("#drTitle").textContent="Order Placed";
-  $("#drBody").innerHTML=`<div class="done"><div class="tick"><svg><use href="#i-check"/></svg></div><h4>Thank you, ${esc(o.name.split(" ")[0])}!</h4><p>${o.sent?`Your order is in. The clinic will message you to confirm stock, shipping and ${o.pay} payment details.`:`Send your order to the clinic with one tap below. We confirm stock, shipping and ${o.pay} details by message.`}</p>
+  $("#drBody").innerHTML=`<div class="done"><div class="tick"><svg><use href="#i-check"/></svg></div><h4>Thank you, ${esc(o.name.split(" ")[0])}!</h4><p>${o.sent?`Your order is in. The clinic will message you to confirm stock and ${o.pay} payment details.`:`Send your order to the clinic with one tap below. We confirm stock, shipping and ${o.pay} details by message.`}</p>
   <div class="receipt"><div><span>Reference</span><b>${o.ref}</b></div>${o.items.map(i=>`<div><span>${i.q} × ${i.name}</span><b>${peso(i.price*i.q)}</b></div>`).join("")}<div><span>Shipping</span><b>${o.shipping?peso(o.shipping):"Free"}</b></div><div><span>Total</span><b>${peso(o.subtotal+o.shipping)}</b></div><div><span>Payment</span><b>${o.pay}</b></div></div></div>`;
   $("#drFoot").innerHTML=`<a class="btn ${o.sent?"btn-line":"btn-green"} btn-block" target="_blank" rel="noopener" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(orderText(o))}">${o.sent?"Message Us on WhatsApp":"Send Order on WhatsApp"}</a><button class="btn btn-line btn-block" type="button" id="copyOrder">Copy Order Details</button><p class="fine">Or email it to ${SHOP.email}. <button class="rm" type="button" id="newOrder">Start a new order</button></p>`;
   $("#copyOrder").addEventListener("click",()=>copyText(orderText(o)));

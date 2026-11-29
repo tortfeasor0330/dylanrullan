@@ -4,14 +4,9 @@ import { ghlContactsEnabled, upsertContact, addTags, addNote } from "./_ghlapi.j
 const s = (v, n = 200) => String(v ?? "").trim().slice(0, n);
 // Prices are set here, on the server, so a customer can't change them in the browser. Keep in step with SHOP in shop.html.
 export const CATALOG = {
-  fx: { name: "The Triangle of Health Nitro FX", price: 10500 },
-  xtreme: { name: "The Triangle of Health Nitro Xtreme", price: 10500 },
-  m3x: { name: "3-Month Triangle of Health Nitro Xtreme", price: 29900 },
-  sunrise: { name: "Sunrise", price: 2650 },
-  nitro: { name: "Nitro Xtreme", price: 1650 },
-  sunset: { name: "Sunset", price: 1850 }
+  tfmax: { name: "4Life Transfer Factor Max (120 capsules)", price: 9250 }
 };
-const FREE_SHIP_FROM = 5000, SHIPPING_FEE = 150;
+const FREE_SHIP_FROM = 0, SHIPPING_FEE = 0; // shipping is free on every order
 // POST /api/order  { order: { items:[{id,name,q,price}], subtotal, shipping, name, phone, email, addr, pay, notes } }
 // Saves the order (when storage is set up) and sends it to the GoHighLevel order webhook.
 export default async function handler(req, res) {
@@ -25,9 +20,9 @@ export default async function handler(req, res) {
   if (s(o.addr).length < 5) errs.push("address");
   if (o.email && !/^\S+@\S+\.\S+$/.test(s(o.email))) errs.push("email");
   if (errs.length) return send(res, 400, { error: "Please check: " + errs.join(", ") + "." });
-  const subtotal = items.reduce((t, i) => t + i.price * i.q, 0), shipping = subtotal >= FREE_SHIP_FROM ? 0 : SHIPPING_FEE;
+  const subtotal = items.reduce((t, i) => t + i.price * i.q, 0), shipping = !SHIPPING_FEE || subtotal >= FREE_SHIP_FROM ? 0 : SHIPPING_FEE;
   const d = new Date(Date.now() + 8 * 3600e3);
-  const ref = "TOH-" + d.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const ref = "TFM-" + d.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   const createdAt = new Date().toISOString();
   const record = { ref, status: "new", items, subtotal, shipping, total: subtotal + shipping, name: s(o.name, 120), phone: s(o.phone, 40), email: s(o.email, 160), addr: s(o.addr, 300), pay: ["GCash", "Bank transfer", "Cash on delivery"].includes(o.pay) ? o.pay : "GCash", notes: s(o.notes, 1000), tracking: "", history: [{ status: "new", at: createdAt }], createdAt };
   let saved = false;
@@ -37,7 +32,7 @@ export default async function handler(req, res) {
       const c = await upsertContact({ name: record.name, email: record.email, phone: record.phone, address: record.addr, source: "Dr. Rullan shop" });
       if (c.id) {
         record.ghlContactId = c.id;
-        await addTags(c.id, ["shop order", "triangle of health"]).catch(() => {});
+        await addTags(c.id, ["shop order", "transfer factor max"]).catch(() => {});
         await addNote(c.id, [`Shop order ${ref}`, ...items.map(i => `${i.q} × ${i.name} (₱${i.price.toLocaleString("en-PH")})`), `Total ₱${(subtotal + shipping).toLocaleString("en-PH")}${shipping ? " incl. shipping" : ""}`, `Payment: ${record.pay || "-"}`, `Address: ${record.addr}`, record.notes ? `Notes: ${record.notes}` : ""].filter(Boolean).join("\n")).catch(() => {});
         if (saved) await store.putJSON(`orders/${ref}.json`, record, { overwrite: true }).catch(() => {});
       }
