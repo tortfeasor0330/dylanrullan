@@ -291,10 +291,11 @@ details.acc .acc-body ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
 
 /* CONNECT */
 .connect{padding-block:24px 72px}
-.connect-img{margin-top:26px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/6;max-width:100%;position:relative}
-.connect-img img{width:100%;height:100%;object-fit:cover;display:block}
+.connect-img{display:block;margin-top:26px;border-radius:var(--r);overflow:hidden;max-width:100%;position:relative;box-shadow:var(--shadow);transition:transform .2s}
+.connect-img:hover{transform:translateY(-2px)}
+.connect-img img{width:100%;height:auto;display:block}
 .connect-img .btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%)}
-@media (max-width:600px){.connect-img{aspect-ratio:4/3}}
+.connect .center-btn{margin-top:22px}
 
 /* FOOTER (dark green, like Shika) */
 footer{background:var(--foot);color:var(--foot-fg)}
@@ -639,7 +640,8 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
 <section class="connect">
   <div class="wrap">
     <h2 class="up">Connect With Us on Facebook</h2>
-    <div class="connect-img"><img src="images/shop/follow-banner.jpg" alt="" width="1600" height="600" loading="lazy"><a class="btn btn-red" href="https://www.facebook.com/profile.php?id=100087962718821" target="_blank" rel="noopener">Follow Us</a></div>
+    <a class="connect-img" href="https://www.facebook.com/profile.php?id=100087962718821" target="_blank" rel="noopener" aria-label="Dr. Dylan Thor Pablo R. Rullan on Facebook (opens in a new tab)"><img src="images/shop/doc-dylan-banner.jpg" srcset="images/shop/doc-dylan-banner-900.jpg 900w, images/shop/doc-dylan-banner.jpg 1672w" sizes="(max-width:1180px) 100vw, 1120px" alt="Dr. Dylan Thor Pablo R. Rullan, Doctor of Integrative Medicine and Naturopathy, Natural Vive Wellness clinic, Baguio City. Email dylanthor37@gmail.com, contact +63 956 493 2212." width="1672" height="941" loading="lazy"></a>
+    <div class="center-btn"><a class="btn btn-red" href="https://www.facebook.com/profile.php?id=100087962718821" target="_blank" rel="noopener">Follow Us on Facebook</a></div>
   </div>
 </section>
 </main>
