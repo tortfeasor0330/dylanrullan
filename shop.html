@@ -521,7 +521,7 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
     <div class="hero-copy">
       <h1>Premium daily support for your immune system.*</h1>
       <p class="lead">4Life Transfer Factor Max combines 900 mg of transfer factors from colostrum, egg yolk and plant-based PhytoFactor™ with zinc, vitamin C, vitamin D, IP-6 and a five-mushroom blend. Recommended by Dr. Dylan Thor R. Rullan.</p>
-      <div class="price-line"><span class="now">₱9,250</span><span class="pl-note">120 veggie capsules · 30-day supply<br><b>Free shipping nationwide</b></span></div>
+      <div class="price-line"><span class="now">₱9,250</span><span class="pl-note">120 veggie capsules · 30-day supply<br><b>Free shipping · Cash on delivery</b></span></div>
       <button class="btn btn-red" type="button" data-add="tfmax">Add to Cart</button>
       <a class="btn btn-line" href="#science" style="margin-left:8px">What's inside</a>
       <p class="hero-fine">*Zinc, vitamin C and vitamin D contribute to the normal functioning of the immune system.</p>
@@ -537,7 +537,7 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
     <span class="m-item"><svg><use href="#i-flask"/></svg>IP-6 + 5 mushrooms</span>
     <span class="m-item"><svg><use href="#i-check"/></svg>120 veggie capsules</span>
     <span class="m-item"><svg><use href="#i-steth"/></svg>Doctor-recommended</span>
-    <span class="m-item"><svg><use href="#i-truck"/></svg>Free shipping</span>
+    <span class="m-item"><svg><use href="#i-truck"/></svg>Free shipping · Cash on delivery</span>
     <span class="m-item" aria-hidden="true"><svg><use href="#i-shield"/></svg><b>900 mg</b>&nbsp;transfer factors daily</span>
     <span class="m-item" aria-hidden="true"><svg><use href="#i-leaf"/></svg>Plant-based PhytoFactor™</span>
     <span class="m-item" aria-hidden="true"><svg><use href="#i-sun"/></svg>Zinc · Vitamin C · Vitamin D</span>
@@ -617,7 +617,7 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
 <section id="shop" style="padding-top:8px">
   <div class="wrap">
     <h2 class="up">Order Transfer Factor Max</h2>
-    <p class="sub-c">One bottle is a 30-day supply. Delivered free anywhere in the Philippines.</p>
+    <p class="sub-c">One bottle is a 30-day supply. Free delivery anywhere in the Philippines · <b>Cash on delivery</b>.</p>
     <div class="pgrid one" id="pgrid"></div>
     <h3 class="xhead">Also recommended by Dr. Rullan</h3>
     <p class="sub-c" style="margin-top:4px">Targeted 4Life support you can add to your order. Free shipping on everything.</p>
@@ -669,7 +669,7 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
       <details class="acc" open><summary>Who is Transfer Factor Max for?</summary><div class="acc-body">Adults who want to add immune-system nutrients to a healthy lifestyle. Food supplements are not a substitute for a varied, balanced diet. If you're pregnant, breastfeeding, taking medication or managing a health condition, ask your doctor first. You can book a ₱500 consultation with Dr. Rullan.</div></details>
       <details class="acc"><summary>Can I take it with my medication?</summary><div class="acc-body">Check with your doctor before you start, and keep taking any medicine your doctor prescribed. Dr. Rullan can review your medicines and supplements in a consultation.</div></details>
       <details class="acc"><summary>Is it suitable if I'm allergic to milk or egg?</summary><div class="acc-body">No. The Tri-Factor® Formula is made from cow colostrum (milk) and egg yolk.</div></details>
-      <details class="acc"><summary>How do I pay, and how is it delivered?</summary><div class="acc-body">Place your order here, then the clinic confirms stock and payment by message. We accept GCash, bank transfer and cash on delivery in selected areas. Shipping is free.</div></details>
+      <details class="acc"><summary>How do I pay, and how is it delivered?</summary><div class="acc-body">Payment is <b>cash on delivery (COD)</b>: you pay the courier in cash when your order arrives, so there is nothing to pay online. After you order, the clinic calls or messages you to confirm before shipping. Shipping is free nationwide.</div></details>
       <details class="acc"><summary>Is this a medicine?</summary><div class="acc-body">No. It is a food supplement and is not intended to diagnose, treat, cure or prevent any disease.</div></details>
     </div>
   </div>
@@ -828,14 +828,12 @@ function renderCheckout(){
     <div class="field"><label for="co-addr">Delivery address</label><input id="co-addr" autocomplete="street-address" placeholder="House no., street, barangay"></div>
     <div class="row2"><div class="field"><label for="co-city">City / Municipality</label><input id="co-city" autocomplete="address-level2"></div><div class="field"><label for="co-prov">Province</label><input id="co-prov" autocomplete="address-level1"></div></div>
     <div class="field"><label>Payment method</label><div class="pay">
-      <label><input type="radio" name="pay" id="pay-gcash" value="GCash" checked> GCash</label>
-      <label><input type="radio" name="pay" id="pay-bank" value="Bank transfer"> Bank transfer</label>
-      <label><input type="radio" name="pay" id="pay-cod" value="Cash on delivery"> Cash on delivery (selected areas)</label></div></div>
+      <label><input type="radio" name="pay" id="pay-cod" value="Cash on delivery" checked> Cash on delivery: pay the courier when your order arrives</label></div></div>
     <div class="field"><label for="co-notes">Notes (optional)</label><textarea id="co-notes" placeholder="Landmark, preferred delivery time…"></textarea></div>
     <p class="form-msg" id="coMsg" role="alert"></p>
   </form>`;
   ["name","phone","email","addr","city","prov","notes"].forEach(k=>{const el=$("#co-"+k);if(draft[k])el.value=draft[k];el.addEventListener("input",()=>draft[k]=el.value)});
-  $("#drFoot").innerHTML=`<div class="totrow"><span>Subtotal (${count()} items)</span><span>${peso(st)}</span></div><div class="totrow"><span>Shipping</span><span>${shipping()?peso(shipping()):"Free"}</span></div><div class="totrow big"><span>Total</span><span>${peso(st+shipping())}</span></div><button class="btn btn-red btn-block" type="button" id="placeOrder">Place Order</button><p class="fine">The clinic confirms your order and payment details by message before anything is charged.</p>`;
+  $("#drFoot").innerHTML=`<div class="totrow"><span>Subtotal (${count()} items)</span><span>${peso(st)}</span></div><div class="totrow"><span>Shipping</span><span>${shipping()?peso(shipping()):"Free"}</span></div><div class="totrow big"><span>Total</span><span>${peso(st+shipping())}</span></div><button class="btn btn-red btn-block" type="button" id="placeOrder">Place Order</button><p class="fine">Cash on delivery: pay the courier when it arrives. The clinic will call or message you to confirm before shipping.</p>`;
   $("#backCart").addEventListener("click",()=>{view="cart";renderCart()});
   $("#placeOrder").addEventListener("click",placeOrder);
 }
@@ -862,7 +860,7 @@ function orderText(o){return `New order ${o.ref} – 4Life Transfer Factor Max\n
 function esc(s){return s.replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))}
 function renderDone(){
   const o=lastOrder;$("#drTitle").textContent="Order Placed";
-  $("#drBody").innerHTML=`<div class="done"><div class="tick"><svg><use href="#i-check"/></svg></div><h4>Thank you, ${esc(o.name.split(" ")[0])}!</h4><p>${o.sent?`Your order is in. The clinic will message you to confirm stock and ${o.pay} payment details.`:`Send your order to the clinic with one tap below. We confirm stock, shipping and ${o.pay} details by message.`}</p>
+  $("#drBody").innerHTML=`<div class="done"><div class="tick"><svg><use href="#i-check"/></svg></div><h4>Thank you, ${esc(o.name.split(" ")[0])}!</h4><p>${o.sent?`Your order is in. The clinic will call or message you to confirm, then ship it. Please prepare <b>${peso(o.subtotal+o.shipping)} in cash</b> for the courier.`:`Send your order to the clinic with one tap below. We confirm by message, then ship it cash on delivery.`}</p>
   <div class="receipt"><div><span>Reference</span><b>${o.ref}</b></div>${o.items.map(i=>`<div><span>${i.q} × ${i.name}</span><b>${peso(i.price*i.q)}</b></div>`).join("")}<div><span>Shipping</span><b>${o.shipping?peso(o.shipping):"Free"}</b></div><div><span>Total</span><b>${peso(o.subtotal+o.shipping)}</b></div><div><span>Payment</span><b>${o.pay}</b></div></div></div>`;
   $("#drFoot").innerHTML=`<a class="btn ${o.sent?"btn-line":"btn-green"} btn-block" target="_blank" rel="noopener" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(orderText(o))}">${o.sent?"Message Us on WhatsApp":"Send Order on WhatsApp"}</a><button class="btn btn-line btn-block" type="button" id="copyOrder">Copy Order Details</button><p class="fine">Or email it to ${SHOP.email}. <button class="rm" type="button" id="newOrder">Start a new order</button></p>`;
   $("#copyOrder").addEventListener("click",()=>copyText(orderText(o)));

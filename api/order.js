@@ -1,6 +1,6 @@
 import { store, configured, send } from "./_store.js";
 import { notify, phoneE164, splitName } from "./_ghl.js";
-import { ghlContactsEnabled, upsertContact, addTags, addNote } from "./_ghlapi.js";
+import { ghlContactsEnabled, upsertContact, addTags, addNote, upsertOpportunity } from "./_ghlapi.js";
 const s = (v, n = 200) => String(v ?? "").trim().slice(0, n);
 // Prices are set here, on the server, so a customer can't change them in the browser. Keep in step with SHOP in shop.html.
 export const CATALOG = {
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   const d = new Date(Date.now() + 8 * 3600e3);
   const ref = "TFM-" + d.toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   const createdAt = new Date().toISOString();
-  const record = { ref, status: "new", items, subtotal, shipping, total: subtotal + shipping, name: s(o.name, 120), phone: s(o.phone, 40), email: s(o.email, 160), addr: s(o.addr, 300), pay: ["GCash", "Bank transfer", "Cash on delivery"].includes(o.pay) ? o.pay : "GCash", notes: s(o.notes, 1000), tracking: "", history: [{ status: "new", at: createdAt }], createdAt };
+  const record = { ref, status: "new", items, subtotal, shipping, total: subtotal + shipping, name: s(o.name, 120), phone: s(o.phone, 40), email: s(o.email, 160), addr: s(o.addr, 300), pay: "Cash on delivery" /* COD only */, notes: s(o.notes, 1000), tracking: "", history: [{ status: "new", at: createdAt }], createdAt };
   let saved = false;
   if (configured()) { try { await store.putJSON(`orders/${ref}.json`, record); saved = true; } catch {} }
   if (ghlContactsEnabled()) { // shop customer → GHL contact with the order as a note
@@ -34,8 +34,12 @@ export default async function handler(req, res) {
       const c = await upsertContact({ name: record.name, email: record.email, phone: record.phone, address: record.addr, source: "Dr. Rullan shop" });
       if (c.id) {
         record.ghlContactId = c.id;
-        await addTags(c.id, ["shop order", "transfer factor max"]).catch(() => {});
+        await addTags(c.id, ["shop order", "cod", ...new Set(items.map(i => ({ tfmax: "transfer factor max", cardio: "transfer factor cardio", glutamine: "glutamine prime" })[i.id]))]).catch(() => {});
         await addNote(c.id, [`Shop order ${ref}`, ...items.map(i => `${i.q} × ${i.name} (₱${i.price.toLocaleString("en-PH")})`), `Total ₱${(subtotal + shipping).toLocaleString("en-PH")}${shipping ? " incl. shipping" : ""}`, `Payment: ${record.pay || "-"}`, `Address: ${record.addr}`, record.notes ? `Notes: ${record.notes}` : ""].filter(Boolean).join("\n")).catch(() => {});
+        try { // order card in the "Shop Orders" pipeline, total as value
+          const short = items.map(i => `${i.q}× ${i.name.replace(/^4Life (NanoFactor )?/, "").replace(/ \(.*\)$/, "")}`).join(", ");
+          record.ghlOpportunityId = (await upsertOpportunity(c.id, { pipeline: process.env.GHL_SHOP_PIPELINE_NAME || "Shop Orders", stage: "new", name: `${ref} · ${short} · ₱${(subtotal + shipping).toLocaleString("en-PH")} COD`, value: subtotal + shipping })).id;
+        } catch (e) { console.error("GHL order opportunity", String(e.message || e)); }
         if (saved) await store.putJSON(`orders/${ref}.json`, record, { overwrite: true }).catch(() => {});
       }
     } catch (e) { console.error("GHL order contact", String(e.message || e)); }
