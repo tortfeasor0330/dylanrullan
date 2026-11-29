@@ -108,6 +108,35 @@ export async function busySlots(fromMs, toMs) {
   return out;
 }
 
+
+/* ---------- Opportunities (pipeline "Clinic Consultations", found by name) ---------- */
+const V_OPP = "2021-07-28";
+const norm = x => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+let pipeCache = null, pipeAt = 0;
+export async function getPipeline() {
+  if (pipeCache && Date.now() - pipeAt < 10 * 60e3) return pipeCache;
+  const want = norm(env("GHL_PIPELINE_NAME") || "Clinic Consultations");
+  const r = await call("GET", "/opportunities/pipelines", { version: V_OPP, query: { locationId: env("GHL_LOCATION_ID") } });
+  const list = (r && r.pipelines) || [];
+  const p = (env("GHL_PIPELINE_ID") && list.find(x => x.id === env("GHL_PIPELINE_ID"))) || list.find(x => norm(x.name) === want) || list.find(x => norm(x.name).includes("consult"));
+  if (!p) { const e = new Error(`Pipeline "${env("GHL_PIPELINE_NAME") || "Clinic Consultations"}" not found in GHL (found: ${list.map(x => x.name).join(", ") || "none"})`); e.status = 404; throw e; }
+  pipeCache = { id: p.id, name: p.name, stages: (p.stages || []).map(st => ({ id: st.id, name: st.name })) }; pipeAt = Date.now();
+  return pipeCache;
+}
+// stage by keyword: "new" | "payment issue" | "confirmed" | "done" | "no show" | "follow" | "cancel"
+export function stageId(pipe, key) {
+  const k = norm(key), st = pipe.stages;
+  const hit = st.find(x => norm(x.name).includes(k)) || (k === "new" ? st[0] : null);
+  return hit && hit.id;
+}
+export async function upsertOpportunity(contactId, { stage, name, value, status = "open" }) {
+  const pipe = await getPipeline(); const pipelineStageId = stageId(pipe, stage);
+  if (!pipelineStageId) throw new Error(`Stage "${stage}" not found in pipeline ${pipe.name}`);
+  const body = { locationId: env("GHL_LOCATION_ID"), pipelineId: pipe.id, pipelineStageId, contactId, name, status, ...(value != null ? { monetaryValue: value } : {}) };
+  const r = await call("POST", "/opportunities/upsert", { version: V_OPP, json: body });
+  return { id: r && ((r.opportunity && r.opportunity.id) || r.id), pipelineStageId };
+}
+
 /* ---------- One-call sync for a booking ---------- */
 // Pushes the patient, payment screenshot and appointment to GHL. Returns what was created; never throws.
 export async function syncBooking(rec, shot, adminUrl) {
@@ -132,6 +161,10 @@ export async function syncBooking(rec, shot, adminUrl) {
     await addTags(g.contactId, tags).catch(e => errors.push(String(e.message || e)));
     if (!g.appointmentId) {
       try { g.appointmentId = (await createAppointment(rec, g.contactId, g.mediaUrl ? `Payment screenshot: ${g.mediaUrl}` : "")).id; }
+      catch (e) { errors.push(String(e.message || e)); }
+    }
+    if (!g.opportunityId) {
+      try { g.opportunityId = (await upsertOpportunity(g.contactId, { stage: "new", name: `${rec.name} – ${TYPE[rec.type] || rec.type} (${rec.date})`, value: rec.fee })).id; }
       catch (e) { errors.push(String(e.message || e)); }
     }
     if (!g.noteAdded) {
@@ -186,5 +219,6 @@ export async function ghlStatus() {
   await run("Calendar", async () => { const r = await call("GET", `/calendars/${env("GHL_CALENDAR_ID")}`, { version: V_CAL }); const c = r && (r.calendar || r); if (c && c.locationId && c.locationId !== env("GHL_LOCATION_ID")) throw new Error("Calendar belongs to a different location than GHL_LOCATION_ID"); return c && c.name ? `"${c.name}"` : "found"; }, "Check GHL_CALENDAR_ID and the token's calendars.readonly scope.");
   await run("Calendar events (read)", async () => { const s = await busySlots(Date.now(), Date.now() + 7 * 864e5); return `${s.size} busy slot(s) in the next 7 days`; }, "Add the calendars/events.readonly scope to the token.");
   await run("Contacts (read)", async () => { await call("GET", "/contacts/", { version: V_CONTACTS, query: { locationId: env("GHL_LOCATION_ID"), limit: 1 } }); return "OK"; }, "Check GHL_LOCATION_ID and the token's contacts.readonly scope.");
+  await run("Opportunities pipeline", async () => { const p = await getPipeline(); return `"${p.name}" · ${p.stages.length} stages: ${p.stages.map(x => x.name).join(" → ")}`; }, "Add the opportunities.readonly and opportunities.write scopes to the token.");
   return { connected: checks.every(c => c.ok), vars, tokenKind, checks, note: "Write access (creating contacts, appointments, media) is confirmed by the first real booking." };
 }
