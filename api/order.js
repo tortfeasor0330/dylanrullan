@@ -4,7 +4,9 @@ import { ghlContactsEnabled, upsertContact, addTags, addNote } from "./_ghlapi.j
 const s = (v, n = 200) => String(v ?? "").trim().slice(0, n);
 // Prices are set here, on the server, so a customer can't change them in the browser. Keep in step with SHOP in shop.html.
 export const CATALOG = {
-  tfmax: { name: "4Life Transfer Factor Max (120 capsules)", price: 9250 }
+  tfmax: { name: "4Life Transfer Factor Max (120 capsules)", price: 9250 },
+  cardio: { name: "4Life Transfer Factor Cardio (90 capsules)", price: 4800 },
+  glutamine: { name: "4Life NanoFactor Glutamine Prime (120 capsules)", price: 4270 }
 };
 const FREE_SHIP_FROM = 0, SHIPPING_FEE = 0; // shipping is free on every order
 // POST /api/order  { order: { items:[{id,name,q,price}], subtotal, shipping, name, phone, email, addr, pay, notes } }

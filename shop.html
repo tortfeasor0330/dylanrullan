@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Shop 4Life Transfer Factor Max: premium immune-system food supplement with 900 mg of transfer factors, zinc, vitamin C, vitamin D, IP-6 and mushrooms. ₱9,250 with free shipping. Recommended by Dr. Dylan Thor R. Rullan.">
+<meta name="description" content="Shop 4Life Transfer Factor Max, Transfer Factor Cardio and Glutamine Prime. Transfer Factor Max: premium immune-system food supplement with 900 mg of transfer factors, zinc, vitamin C, vitamin D, IP-6 and mushrooms. ₱9,250 with free shipping. Recommended by Dr. Dylan Thor R. Rullan.">
 <meta property="og:title" content="4Life Transfer Factor Max | Dr. Rullan Wellness Shop">
 <meta property="og:image" content="https://dylanrullan.vercel.app/images/shop/tf-max-share.jpg">
 <meta property="og:image:width" content="1200">
@@ -377,6 +377,22 @@ form.co{display:grid;gap:12px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .toast button{background:none;border:0;color:var(--yellow);font-weight:700;cursor:pointer;font-size:13px}
 
+
+.xhead{text-align:center;margin-top:56px;font-size:clamp(22px,2.6vw,30px);font-weight:700;color:var(--head)}
+.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.xcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.ximg{position:relative;background:#fff;aspect-ratio:4/3;overflow:hidden}
+.ximg img{position:absolute;top:4%;left:50%;height:92%;width:auto;max-width:none;object-fit:contain;transform:translateX(-50%)}
+.xtag{position:absolute;left:16px;top:16px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;z-index:1}
+.xinfo{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.xinfo h3{font-size:20px;font-weight:700;color:var(--head);line-height:1.25}
+.xsub{font-size:13px;color:var(--muted);margin-top:4px}
+.xinfo .tfl{margin:14px 0 10px;font-size:13.5px}
+.xhow{font-size:13px;color:var(--muted)}
+.xbuy{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.xbuy .now{font-size:28px;font-weight:800;color:var(--head)}
+.xbuy .qty-row{margin:0;display:flex;gap:10px;align-items:center}
+@media (max-width:760px){.xgrid{grid-template-columns:1fr}}
 /* Transfer Factor Max */
 .hero{background:radial-gradient(ellipse at 22% 60%,rgba(91,110,214,.22),transparent 55%),linear-gradient(120deg,#EEF0FB 0%,var(--green-tint) 55%,var(--green-soft) 100%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:radial-gradient(ellipse at 22% 60%,rgba(91,110,214,.25),transparent 55%),linear-gradient(120deg,#151a2c 0%,var(--green-tint) 60%)}}
@@ -585,6 +601,10 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
     <h2 class="up">Order Transfer Factor Max</h2>
     <p class="sub-c">One bottle is a 30-day supply. Delivered free anywhere in the Philippines.</p>
     <div class="pgrid one" id="pgrid"></div>
+    <h3 class="xhead">Also recommended by Dr. Rullan</h3>
+    <p class="sub-c" style="margin-top:4px">Targeted 4Life support you can add to your order. Free shipping on everything.</p>
+    <div class="xgrid" id="extras"></div>
+    <p class="src" style="margin-top:18px">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease. Red yeast rice may not be suitable if you take cholesterol-lowering medicine (statins) or blood thinners, are pregnant or breastfeeding, or have liver problems. Ask your doctor first.</p>
   </div>
 </section>
 
@@ -696,12 +716,18 @@ const SHOP = {
     { id:"tfmax", name:"4Life Transfer Factor Max", incl:"120 veggie capsules · 30-day supply", price:9250, compare:0, img:"images/shop/tf-max.webp", tag:"Doctor-recommended", note:"Free shipping" }
   ],
   singles: [],
+  extras: [
+    { id:"cardio", name:"4Life Transfer Factor Cardio", sub:"with Coenzyme Q10 and Red Yeast Rice", incl:"90 veggie capsules · 30-day supply", price:4800, img:"images/shop/tf-cardio.webp", color:"#B3122E", tag:"Heart health",
+      points:["4Life's first Targeted Transfer Factor, from egg yolk","Coenzyme Q10, red yeast rice extract, garlic and ginkgo biloba","Antioxidant support for a healthy cardiovascular system"], how:"3 capsules a day with food" },
+    { id:"glutamine", name:"4Life NanoFactor Glutamine Prime", sub:"Immune cell fuel", incl:"120 veggie capsules", price:4270, img:"images/shop/glutamine-prime.webp", color:"#E39A1E", tag:"Immune cell fuel",
+      points:["L-glutamine, an amino acid that fuels immune cells and supports glutathione","NanoFactor®: micro-filtered cow colostrum concentrate","Pairs with Transfer Factor Max for synergistic immune support"], how:"4–6 capsules a day: 2–3 morning and evening" }
+  ],
   reviews: []
 };
 
 const $=s=>document.querySelector(s);
 const peso=n=>"₱"+Number(n).toLocaleString("en-PH",{maximumFractionDigits:2});
-const ALL=[...SHOP.bundles,...SHOP.singles];
+const ALL=[...SHOP.bundles,...SHOP.singles,...(SHOP.extras||[])];
 const find=id=>ALL.find(p=>p.id===id);
 $("#c-addr").textContent=SHOP.address;$("#c-phone").textContent=SHOP.phone;$("#c-email").textContent=SHOP.email;
 
@@ -736,6 +762,9 @@ function renderProducts(){
       <div class="qty-row"><div class="stepper" aria-label="Quantity"><button type="button" data-pq="${b.id}" data-d="-1" aria-label="Decrease">−</button><output id="pq-${b.id}">${pq[b.id]}</output><button type="button" data-pq="${b.id}" data-d="1" aria-label="Increase">+</button></div>
       <button class="btn btn-red" type="button" data-add="${b.id}" data-useq="1">Add to Cart</button></div></div></article>`}).join("");
   const sg=$("#singles");if(sg)sg.innerHTML="";
+  const ex=$("#extras");if(ex)ex.innerHTML=(SHOP.extras||[]).map(p=>{pq[p.id]=pq[p.id]||1;return `<article class="xcard" style="--accent:${p.color}"><div class="ximg"><span class="xtag">${p.tag}</span><img src="${p.img}" alt="${p.name}" loading="lazy" width="700" height="700"></div>
+    <div class="xinfo"><h3>${p.name}</h3><div class="xsub">${p.sub} · ${p.incl}</div><ul class="tfl">${p.points.map(x=>`<li>${x}*</li>`).join("")}</ul><div class="xhow"><b>How to take:</b> ${p.how}</div>
+    <div class="xbuy"><div class="now">${peso(p.price)}</div><div class="qty-row"><div class="stepper" aria-label="Quantity"><button type="button" data-pq="${p.id}" data-d="-1" aria-label="Decrease">−</button><output id="pq-${p.id}">${pq[p.id]}</output><button type="button" data-pq="${p.id}" data-d="1" aria-label="Increase">+</button></div><button class="btn btn-red" type="button" data-add="${p.id}" data-useq="1">Add to Cart</button></div></div></div></article>`}).join("");
 }
 document.addEventListener("click",e=>{
   const s=e.target.closest("[data-pq]");
