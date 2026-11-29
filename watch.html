@@ -51,7 +51,7 @@ a{color:inherit}
 .emb .head s{opacity:.75}
 .emb iframe{display:block;width:100%;border:0;background:transparent}
 #bookFrame{height:1300px}
-#shopFrame{height:min(860px,calc(100vh - 80px));height:min(860px,calc(100dvh - 80px));border-radius:20px;background:var(--bg);margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+#shopFrame{height:620px;min-height:520px;border-radius:20px;background:var(--bg);margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .help{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:13px;color:var(--muted)}
 .help a{color:var(--green);font-weight:600}
 .nav{display:flex;gap:8px;align-items:center}
@@ -84,8 +84,8 @@ a{color:inherit}
   </section>
 
   <section class="emb light" id="products" aria-labelledby="shopT">
-    <div class="wrap head"><span class="k">Shop</span><h2 id="shopT">4Life Transfer Factor Max</h2><p>The immune-support supplement Dr. Rullan recommends. ₱9,250 with free shipping. Add to cart and check out right here, without leaving the webinar.</p></div>
-    <div class="wrap"><iframe id="shopFrame" src="/shop?embed=products" title="4Life Transfer Factor Max" loading="lazy"></iframe></div>
+    <div class="wrap head"><span class="k">Shop</span><h2 id="shopT">Dr. Rullan's Recommended Supplements</h2><p>4Life Transfer Factor Max, Transfer Factor Cardio and Glutamine Prime, with free shipping. Swipe or use the arrows to see all three, then add to cart and check out right here, without leaving the webinar.</p></div>
+    <div class="wrap"><iframe id="shopFrame" src="/shop?embed=products" title="Dr. Rullan's recommended supplements" loading="lazy"></iframe></div>
     <div class="wrap help"><span>Trouble joining the room? Refresh the page, or open your personal link from the email again.</span><span>Need help? <a href="tel:+639564932212">+63 956 493 2212</a> · <a href="mailto:dylanthor37@gmail.com">dylanthor37@gmail.com</a></span></div>
   </section>
 </main>
@@ -95,6 +95,7 @@ a{color:inherit}
 /* booking calendar iframe: grow with its content and keep the current step in view */
 window.addEventListener("message",e=>{if(e.origin!==location.origin||!e.data||!e.data.rullanEmbed)return;const f=document.getElementById("bookFrame");
   if(e.data.type==="height"&&e.data.h>200)f.style.height=e.data.h+"px";
+  if(e.data.type==="shopHeight"&&e.data.h>200)document.getElementById("shopFrame").style.height=Math.max(520,e.data.h)+"px";
   if(e.data.type==="scroll")window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY+e.data.top-70,behavior:"smooth"})});
 </script>
 </body>

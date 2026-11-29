@@ -393,6 +393,24 @@ form.co{display:grid;gap:12px}
 .xbuy .now{font-size:28px;font-weight:800;color:var(--head)}
 .xbuy .qty-row{margin:0;display:flex;gap:10px;align-items:center}
 @media (max-width:760px){.xgrid{grid-template-columns:1fr}}
+
+/* embed=products: products as a carousel (used in the webinar watch room) */
+html.embed-products #shop>.wrap>h2,html.embed-products #shop>.wrap>.sub-c,html.embed-products #shop .xhead,html.embed-products #pgrid,html.embed-products #extras{display:none!important}
+.ecar{position:relative;margin-top:4px}
+.ecar-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:20px;padding:6px 2px 10px}
+.ecar-track::-webkit-scrollbar{display:none}
+.ecar-track>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0!important;max-width:none!important}
+.ecar .xcard{flex-direction:row}
+.ecar .ximg{flex:0 0 42%;aspect-ratio:auto;min-height:340px}
+.ecar .xinfo{padding:26px 28px}
+.ecar-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);color:var(--head);box-shadow:0 8px 20px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer}
+.ecar-arrow svg{width:22px;height:22px}.ecar-arrow:disabled{opacity:.35;cursor:default}
+.ecar-arrow.prev{left:-6px}.ecar-arrow.next{right:-6px}
+.ecar-dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.ecar-dots button{border:0;padding:0;cursor:pointer;height:10px;width:10px;border-radius:999px;background:var(--line);transition:width .2s,background .2s}
+.ecar-dots button[aria-current="true"]{width:28px;background:var(--red)}
+.ecar-count{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+@media (max-width:760px){.ecar .xcard{flex-direction:column}.ecar .ximg{flex:none;aspect-ratio:4/3;min-height:0}.ecar .xinfo{padding:20px}.ecar-arrow{width:38px;height:38px;top:28%}.ecar-arrow.prev{left:4px}.ecar-arrow.next{right:4px}}
 /* Transfer Factor Max */
 .hero{background:radial-gradient(ellipse at 22% 60%,rgba(91,110,214,.22),transparent 55%),linear-gradient(120deg,#EEF0FB 0%,var(--green-tint) 55%,var(--green-soft) 100%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:radial-gradient(ellipse at 22% 60%,rgba(91,110,214,.25),transparent 55%),linear-gradient(120deg,#151a2c 0%,var(--green-tint) 60%)}}
@@ -863,6 +881,27 @@ if(document.documentElement.classList.contains("embed-products")){
   b.addEventListener("click",()=>document.getElementById("cartBtn").click());document.body.appendChild(b);
   const src=document.getElementById("cartCount"),sync=()=>{document.getElementById("embedCount").textContent=src.hidden?"0":(src.textContent||"0")};
   new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true,attributes:true});sync();
+
+  /* build the product carousel */
+  const sh=document.querySelector("#shop .wrap"),cards=[...document.querySelectorAll("#pgrid .pcard, #extras .xcard")];
+  if(sh&&cards.length){
+    const car=document.createElement("div");car.className="ecar";car.setAttribute("role","region");car.setAttribute("aria-roledescription","carousel");car.setAttribute("aria-label","Products");
+    car.innerHTML='<button class="ecar-arrow prev" type="button" aria-label="Previous product"><svg><use href="#i-left"/></svg></button><div class="ecar-track"></div><button class="ecar-arrow next" type="button" aria-label="Next product"><svg><use href="#i-right"/></svg></button><div class="ecar-dots"></div><div class="ecar-count" aria-live="polite"></div>';
+    const tr=car.querySelector(".ecar-track");cards.forEach((c,i)=>{c.setAttribute("role","group");c.setAttribute("aria-label",(i+1)+" of "+cards.length);tr.appendChild(c)});
+    sh.insertBefore(car,document.querySelector("#shop .src"));
+    const dots=car.querySelector(".ecar-dots"),cnt=car.querySelector(".ecar-count"),prev=car.querySelector(".prev"),next=car.querySelector(".next");
+    cards.forEach((c,i)=>{const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Show product "+(i+1));d.addEventListener("click",()=>go(i));dots.appendChild(d)});
+    const pos=i=>cards[i].offsetLeft-cards[0].offsetLeft;
+    const idx=()=>{let b=0,d=1e9;cards.forEach((c,i)=>{const x=Math.abs(pos(i)-tr.scrollLeft);if(x<d){d=x;b=i}});return b};
+    function go(i){i=Math.max(0,Math.min(cards.length-1,i));tr.scrollTo({left:pos(i),behavior:"smooth"})}
+    function upd(){const i=idx();prev.disabled=i<=0;next.disabled=i>=cards.length-1;[...dots.children].forEach((d,j)=>d.setAttribute("aria-current",j===i?"true":"false"));cnt.textContent=`${i+1} of ${cards.length} · ${cards[i].querySelector("h3").textContent}`}
+    prev.addEventListener("click",()=>go(idx()-1));next.addEventListener("click",()=>go(idx()+1));
+    tr.addEventListener("scroll",()=>{clearTimeout(tr._t);tr._t=setTimeout(upd,60)},{passive:true});addEventListener("resize",upd);upd();
+    tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(idx()+1);if(e.key==="ArrowLeft")go(idx()-1)});tr.tabIndex=0;
+  }
+  /* tell the parent page how tall the products are */
+  if(window.parent!==window){const post=()=>{try{parent.postMessage({rullanEmbed:true,type:"shopHeight",h:Math.ceil(document.getElementById("shop").getBoundingClientRect().height)},location.origin)}catch(e){}};
+    if("ResizeObserver" in window)new ResizeObserver(post).observe(document.getElementById("shop"));addEventListener("load",post);setTimeout(post,500)}
   document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;const id=a.getAttribute("href");let t=null;try{t=id.length>1&&document.querySelector(id)}catch(x){}
     if(!t||t.offsetParent===null){e.preventDefault();window.open("/shop"+id,"_blank")}},true);
 }
