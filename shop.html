@@ -457,6 +457,24 @@ html.embed-products #shop{padding-top:28px!important;padding-bottom:90px!importa
 .embed-cart{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:10px;background:var(--red,#D9412E);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .embed-cart b{background:#fff;color:var(--red,#D9412E);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1174485958262188');
+/* PageView only on the real shop page; inside the watch room's product carousel we still load the pixel so purchases there are tracked */
+if(!/[?&]embed=/.test(location.search))fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1174485958262188&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -855,6 +873,8 @@ async function placeOrder(){
     else if(r.status===400){$("#coMsg").textContent=j.error||"Please check your details.";btn.disabled=false;btn.textContent="Place Order";return}
   }catch(e){}
   lastOrder=order;cart=[];save();view="done";renderCart();
+  /* Meta Pixel: Purchase (Order Placed) with the real order total; eventID = order ref to avoid double counting */
+  try{if(window.fbq)fbq('track','Purchase',{value:order.subtotal+order.shipping,currency:'PHP',content_ids:order.items.map(i=>i.id),content_type:'product',num_items:order.items.reduce((a,i)=>a+i.q,0)},{eventID:order.ref})}catch(e){}
 }
 function orderText(o){return `New order ${o.ref} – 4Life Transfer Factor Max\n${o.items.map(i=>`${i.q} × ${i.name} (${peso(i.price*i.q)})`).join("\n")}\nSubtotal: ${peso(o.subtotal)}\nShipping: ${o.shipping?peso(o.shipping):"Free"}\nTotal: ${peso(o.subtotal+o.shipping)}\nPayment: ${o.pay}\n\nName: ${o.name}\nMobile: ${o.phone}${o.email?"\nEmail: "+o.email:""}\nAddress: ${o.addr}${o.notes?"\nNotes: "+o.notes:""}`}
 function esc(s){return s.replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))}
