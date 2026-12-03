@@ -625,7 +625,7 @@ src="https://www.facebook.com/tr?id=1174485958262188&ev=PageView&noscript=1"
       <article class="price-card">
         <span class="price-tag">Entry level</span>
         <h3>Basic Health Consultation</h3>
-        <div class="price-amt"><s aria-label="Regular price 700 pesos">₱700</s><b>₱500</b><span class="price-save">Save ₱200</span></div>
+        <div class="price-amt"><b>₱700</b></div>
         <p class="price-for">For patients with a specific concern or those seeking an initial consultation.</p>
         <div class="price-inc">Includes, as appropriate</div>
         <ul class="price-list">
@@ -699,7 +699,7 @@ src="https://www.facebook.com/tr?id=1174485958262188&ev=PageView&noscript=1"
         <form class="bk-form" id="bkForm" novalidate>
           <div class="field"><label for="f-type">Appointment type</label>
             <select id="f-type">
-              <option value="initial">Basic Health Consultation · ₱500</option>
+              <option value="initial">Basic Health Consultation · ₱700</option>
               <option value="comprehensive">Comprehensive Wellness Assessment · ₱1,500</option>
             </select></div>
           <div class="field"><label for="f-concern">Main concern</label>
@@ -721,7 +721,7 @@ src="https://www.facebook.com/tr?id=1174485958262188&ev=PageView&noscript=1"
             <select id="f-platform"><option>Google Meet</option><option>Zoom</option><option>Messenger video</option><option>WhatsApp video</option></select></div>
           <div class="field full"><label for="f-notes">Anything the doctor should know? (optional)</label><textarea id="f-notes" placeholder="Symptoms, current medication, recent lab tests…"></textarea></div>
           <label class="check"><input type="checkbox" id="f-consent"> I agree that my details are used to arrange this appointment, and I understand online consultations do not replace emergency care.</label>
-          <div class="summary" id="summary"><div><small style="color:var(--muted)">Your selection</small><br><b id="sumText">Choose a date and time</b></div><div class="fee" id="sumFee">₱500</div></div>
+          <div class="summary" id="summary"><div><small style="color:var(--muted)">Your selection</small><br><b id="sumText">Choose a date and time</b></div><div class="fee" id="sumFee">₱700</div></div>
           <div class="form-msg" id="formMsg" role="alert"></div>
           <button class="btn btn-red" type="submit" id="submitBtn">Continue to Payment <svg><use href="#i-arrow"/></svg></button>
         </form>
@@ -929,8 +929,8 @@ const PRACTICE = {
   email: "dylanthor37@gmail.com",
   tz: "Asia/Manila", tzOffset: 8,
   bookAheadDays: 45,
-  fees: { initial: 500, comprehensive: 1500, followup: 500 },
-  regularFees: { initial: 700 },
+  fees: { initial: 700, comprehensive: 1500, followup: 700 },
+  regularFees: {},
   // Payment details shown at checkout. Replace the QR images in images/pay/ with your real ones.
   payment: {
     gcash: { label:"GCash", color:"#0070E0", name:"DY**N TH*R PA**O R.", nameNote:"as shown in GCash", number:"", qr:"images/pay/gcash-qr.png", note:"InstaPay QR: you can also scan it with Maya or your bank app." },

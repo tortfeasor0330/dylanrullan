@@ -1,7 +1,7 @@
 import { store, configured, send } from "./_store.js";
 import { notify, bookingPayload } from "./_ghl.js";
 import { ghlEnabled, busySlots, syncBooking, phtToDate } from "./_ghlapi.js";
-const TYPES = { initial: 500, comprehensive: 1500, followup: 500 };
+const TYPES = { initial: 700, comprehensive: 1500, followup: 700 };
 const s = (v, n = 200) => String(v ?? "").trim().slice(0, n);
 // POST /api/book  { booking:{...}, payment:{ method, refNo, screenshot:"data:image/jpeg;base64,..." } }
 export default async function handler(req, res) {
